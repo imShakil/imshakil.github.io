@@ -1,0 +1,178 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+
+const verifiedExperiences = [
+  {
+    title: "DevOps Engineer",
+    company: "Syftet Limited",
+    location: "Dhaka, Bangladesh",
+    period: "April 2026 — Present",
+    points: [
+      "Automating infrastructure deployment pipelines and managing cloud operations for the Mindstaq application suite.",
+      "Optimizing continuous delivery workflows to improve development velocity and reduce deployment cycle times.",
+      "Collaborating across engineering teams to standardize containerization, logging, and operational observability.",
+    ],
+  },
+  {
+    title: "System Admin & DevOps",
+    company: "FusionPulse Tech",
+    location: "Remote / Dhaka, Bangladesh",
+    period: "October 2024 — July 2025",
+    points: [
+      "Deployed and managed self-hosted GitLab instances and engineered CI/CD pipelines for automated application build and release.",
+      "Maintained Linux infrastructure, DNS configuration, and automated SSL/TLS certificate lifecycles via Nginx and reverse proxies.",
+      "Hardened server environments through regular vulnerability patching and access control policy management.",
+    ],
+  },
+  {
+    title: "Technical Support Engineer",
+    company: "Gluu Federation",
+    location: "Remote, USA",
+    period: "September 2020 — February 2025",
+    points: [
+      "Delivered technical support for enterprise clients and community administrators deploying the Gluu Server for IAM and SSO.",
+      "Diagnosed complex authentication, authorization, SAML 2.0 metadata, and LDAP directory integration issues.",
+      "Tested OpenID Connect APIs, authentication interceptor scripts, and contributed to third-party integration guides.",
+    ],
+  },
+];
+
+const educationHistory = [
+  {
+    degree: "Master of Engineering in Information and Communication Technology (ICT)",
+    institution: "Islamic University, Bangladesh",
+    location: "Kushtia, Bangladesh",
+  },
+  {
+    degree: "Bachelor of Science in Information and Communication Technology (ICT)",
+    institution: "Islamic University, Bangladesh",
+    location: "Kushtia, Bangladesh",
+  },
+];
+
+const skillCategories = [
+  {
+    category: "Identity & Access Management",
+    skills: ["SAML 2.0", "OAuth 2.0", "OpenID Connect", "Single Sign-On (SSO)", "Keycloak", "Gluu Server", "LDAP", "RBAC"],
+  },
+  {
+    category: "Cloud & Infrastructure Automation",
+    skills: ["Terraform", "AWS", "Google Cloud", "Microsoft Azure", "Ansible", "CloudFormation"],
+  },
+  {
+    category: "Containers & Orchestration",
+    skills: ["Docker", "Docker Compose", "Kubernetes", "Traefik", "ArgoCD"],
+  },
+  {
+    category: "CI/CD & Delivery",
+    skills: ["GitLab CI", "GitHub Actions", "Azure DevOps Pipelines", "Jenkins"],
+  },
+  {
+    category: "Systems & Observability",
+    skills: ["Linux (Debian, Ubuntu, RHEL)", "Bash scripting", "Python", "Nginx", "Prometheus", "Grafana"],
+  },
+];
+---
+
+<BaseLayout
+  title="About Mobarak Hosen — Cloud, DevOps & Infrastructure Engineer"
+  description="Professional background, technical experience, and engineering interests of Mobarak Hosen."
+>
+  <main>
+    <PageHeader
+      label="Profile"
+      title="Mobarak Hosen"
+      description="Cloud, DevOps & Infrastructure Engineer specializing in Linux systems, infrastructure automation, container orchestration, and enterprise Identity & Access Management (IAM)."
+    >
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="/resume/Mobarak_Hosen_Resume.pdf" download class="pill pill-solid">Download my CV</a>
+        <a href="https://github.com/imshakil" target="_blank" rel="noopener noreferrer" class="pill hover:text-leaf-dark">GitHub</a>
+        <a href="https://linkedin.com/in/imshakil" target="_blank" rel="noopener noreferrer" class="pill hover:text-leaf-dark">LinkedIn</a>
+      </div>
+    </PageHeader>
+
+    <!-- Focus -->
+    <section class="page-wrap pt-6 pb-[clamp(48px,4.7vw,64px)] flex flex-wrap items-start gap-x-14 gap-y-8">
+      <h2 class="section-title flex-[1_1_300px] min-w-0">Engineering Focus</h2>
+      <div class="prose-editorial flex-[2_1_480px] min-w-0">
+        <p>
+          I have spent over five years working across enterprise support, systems administration, and DevOps. My technical path began in deep identity federation at <strong>Gluu Federation</strong>, troubleshooting SAML, OAuth 2.0, and directory integrations for enterprise customers.
+        </p>
+        <p>
+          Over time, that foundation expanded into infrastructure automation, continuous integration, and cloud architecture. I believe that reliable infrastructure is built on clarity, declarative definitions, and rigorous observability. Every system I design prioritizes:
+        </p>
+        <ul>
+          <li><strong>Declarative Automation</strong>: Infrastructure codified in Terraform and version-controlled.</li>
+          <li><strong>Zero-Trust Security</strong>: Least privilege access controls, rotated secrets, and federated identity boundaries.</li>
+          <li><strong>Low-Maintenance Architecture</strong>: Avoiding accidental complexity and unnecessary dependencies.</li>
+          <li><strong>Repeatable Delivery</strong>: Automated CI/CD testing and zero-downtime rolling container releases.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Experience and education -->
+    <section class="bg-mist">
+      <div class="page-wrap py-[clamp(48px,4.7vw,64px)] flex flex-wrap items-start gap-x-14 gap-y-9">
+        <h2 class="section-title flex-[1_1_300px] min-w-0">Work Experience</h2>
+        <ol class="flex-[2_1_480px] min-w-0 max-w-full">
+          {verifiedExperiences.map((job, index) => (
+            <li class="relative pl-[clamp(40px,5vw,60px)] pb-8 last:pb-0">
+              {index < verifiedExperiences.length - 1 && (
+                <span aria-hidden="true" class="absolute left-[9.5px] top-3 -bottom-3 w-[5px] bg-leaf"></span>
+              )}
+              <span aria-hidden="true" class="absolute left-0 top-0 size-6 rounded-full bg-mist border-6 border-leaf"></span>
+              <p class="meta">{job.period}</p>
+              <h3 class="mt-0.5 text-[20px] leading-[1.2] font-bold tracking-[-0.02em]">{job.title} at {job.company}</h3>
+              <p class="mt-1 text-[16px] text-ink-soft">{job.location}</p>
+              <ul class="mt-3 list-disc pl-5 flex flex-col gap-2 text-[16px] leading-[1.42] text-ink-soft marker:text-leaf">
+                {job.points.map((point) => <li>{point}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="page-wrap pt-[clamp(48px,4.7vw,64px)] flex flex-wrap items-start gap-x-14 gap-y-8">
+      <h2 class="section-title flex-[1_1_300px] min-w-0">Education</h2>
+      <div class="flex-[2_1_480px] min-w-0 flex flex-col gap-7">
+        {educationHistory.map((edu) => (
+          <div>
+            <h3 class="text-[20px] leading-[1.2] font-bold tracking-[-0.02em]">{edu.degree}</h3>
+            <p class="mt-1.5 text-[16px] text-ink-soft">{edu.institution}, {edu.location}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="page-wrap py-[clamp(48px,4.7vw,64px)] flex flex-wrap items-start gap-x-14 gap-y-8">
+      <h2 class="section-title flex-[1_1_300px] min-w-0">Technical Competencies</h2>
+      <dl class="flex-[2_1_480px] min-w-0 flex flex-col gap-7">
+        {skillCategories.map((group) => (
+          <div>
+            <dt class="text-[20px] leading-[1.2] font-bold tracking-[-0.02em]">{group.category}</dt>
+            <dd class="mt-1.5 text-[16px] leading-[1.42] text-ink-soft">{group.skills.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <!-- Contact -->
+    <section class="bg-ember">
+      <div class="page-wrap py-[clamp(44px,4.2vw,56px)] flex flex-wrap items-end justify-between gap-x-14 gap-y-8">
+        <div class="flex-[1_1_480px] min-w-0">
+          <h2 class="section-title">Get in Touch</h2>
+          <p class="mt-5 max-w-[31em] text-[18px] leading-[1.42]">
+            I am always open to discussions regarding cloud infrastructure architectures, open-source tooling, or collaborative engineering writing.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="mailto:shakilops.dev@gmail.com" class="pill pill-solid">Send an email</a>
+          <a href="https://linkedin.com/in/imshakil" target="_blank" rel="noopener noreferrer" class="pill">Connect on LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

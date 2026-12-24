@@ -1,0 +1,45 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  category: string;
+  technologies: string[];
+  slug: string;
+  banner?: string;
+  githubUrl?: string;
+  demoUrl?: string;
+  year?: string;
+  status?: string;
+  featured?: boolean;
+}
+
+const {
+  title,
+  description,
+  category,
+  technologies,
+  slug,
+  githubUrl,
+  demoUrl,
+  year,
+  status,
+} = Astro.props;
+---
+
+<article class="flex flex-col bg-mist rounded-[28px] p-[clamp(20px,2vw,28px)]">
+  <p class="meta">{[category, status, year].filter(Boolean).join(', ')}</p>
+  <h2 class="mt-2 text-[clamp(21px,1.8vw,24px)] leading-[1.12] font-bold tracking-[-0.03em]">
+    <a href={`/projects/${slug}/`} class="link">{title}</a>
+  </h2>
+  <p class="mt-3 text-[16px] leading-[1.42] text-ink-soft">{description}</p>
+  <p class="meta mt-4 mb-6">{technologies.slice(0, 5).join(' / ')}</p>
+  <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 text-[16px] font-semibold">
+    <a href={`/projects/${slug}/`} class="pill pill-solid" aria-label={`Read architecture: ${title}`}>Read architecture</a>
+    {githubUrl && (
+      <a href={githubUrl} target="_blank" rel="noopener noreferrer" class="link" aria-label={`${title} on GitHub`}>GitHub</a>
+    )}
+    {demoUrl && (
+      <a href={demoUrl} target="_blank" rel="noopener noreferrer" class="link" aria-label={`${title}, live`}>Live</a>
+    )}
+  </div>
+</article>

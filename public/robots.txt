@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mhosen.com/sitemap-index.xml
+

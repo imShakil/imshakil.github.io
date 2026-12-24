@@ -1,0 +1,53 @@
+---
+interface Props {
+  title: string;
+  /** One entry per chapter, true when it can be read */
+  chapters: boolean[];
+}
+
+const { title, chapters } = Astro.props;
+
+const center = { x: 120, y: 100 };
+const nodes = chapters.map((isReady, index) => {
+  const angle = (index / chapters.length) * Math.PI * 2 - Math.PI / 2;
+  const dx = Math.round(Math.cos(angle) * 92);
+  const dy = Math.round(Math.sin(angle) * 78);
+  return { number: index + 1, isReady, dx, dy, x: center.x + dx, y: center.y + dy };
+});
+---
+
+<!-- Decorative: the title and chapter status are in the page text -->
+<div aria-hidden="true" class="aspect-3/4 bg-cobalt text-white rounded-l-lg rounded-r-3xl p-6 flex flex-col justify-between relative overflow-clip">
+  <span class="absolute inset-y-0 left-0 w-2.5 bg-ink/25"></span>
+  <p class="pl-2 text-[28px] leading-[1.02] font-extrabold tracking-[-0.04em] text-balance">{title}</p>
+  <svg viewBox="0 0 240 200" class="w-full overflow-visible">
+    {nodes.map((node) => (
+      <line
+        x1={center.x}
+        y1={center.y}
+        x2={node.x}
+        y2={node.y}
+        class="stroke-white"
+        stroke-width="2"
+        stroke-dasharray={node.isReady ? undefined : '3 6'}
+      />
+    ))}
+    {nodes.filter((node) => node.isReady).map((node, index) => (
+      <circle
+        cx={center.x}
+        cy={center.y}
+        r="5"
+        class="animate-packet fill-ember"
+        style={`--dx: ${node.dx}px; --dy: ${node.dy}px; animation-delay: ${index * 0.8}s`}
+      />
+    ))}
+    <circle cx={center.x} cy={center.y} r="17" class="fill-ember" />
+    {nodes.map((node) => (
+      <>
+        <circle cx={node.x} cy={node.y} r="16" class:list={['stroke-white', node.isReady ? 'fill-mint' : 'fill-cobalt']} stroke-width="2" />
+        <text x={node.x} y={node.y} dy="0.36em" text-anchor="middle" class:list={['text-[15px] font-bold', node.isReady ? 'fill-ink' : 'fill-white']}>{node.number}</text>
+      </>
+    ))}
+  </svg>
+  <p class="pl-2 font-semibold">Mobarak Hosen</p>
+</div>

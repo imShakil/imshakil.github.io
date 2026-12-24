@@ -1,0 +1,49 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  /** Matches the branch colours in the home page timeline */
+  color?: 'leaf' | 'ember' | 'cobalt';
+  /** Label above the title, on index pages */
+  label?: string;
+  /** Trail above the title, on detail pages */
+  breadcrumb?: { label: string; href: string }[];
+  /** Set when the parent already provides the page margins */
+  nested?: boolean;
+}
+
+const { title, description, color = 'leaf', label, breadcrumb = [], nested = false } = Astro.props;
+
+const bars = { leaf: 'bg-leaf', ember: 'bg-ember', cobalt: 'bg-cobalt' };
+const isDetail = breadcrumb.length > 0;
+---
+
+<header class:list={[!nested && 'page-wrap', 'pt-[clamp(20px,2.4vw,32px)] pb-[clamp(32px,3vw,40px)]']}>
+  <div class="flex items-center gap-3 font-semibold">
+    <span aria-hidden="true" class:list={['flex-none w-7 h-1.5 rounded-[3px]', bars[color]]}></span>
+    {isDetail ? (
+      <nav aria-label="Breadcrumb" class="flex flex-wrap gap-x-2">
+        {breadcrumb.map((item, index) => (
+          <>
+            {index > 0 && <span aria-hidden="true">/</span>}
+            <a href={item.href} class="link">{item.label}</a>
+          </>
+        ))}
+      </nav>
+    ) : (
+      <p>{label}</p>
+    )}
+  </div>
+  <h1
+    class:list={[
+      'mt-4 font-extrabold text-balance wrap-break-word',
+      isDetail
+        ? 'max-w-[18em] text-[clamp(34px,3.7vw,48px)] leading-none tracking-[-0.04em]'
+        : 'text-[clamp(40px,4.6vw,60px)] leading-[0.94] tracking-[-0.05em]',
+    ]}
+  >
+    {title}
+  </h1>
+  <p class="mt-6 max-w-[34em] text-[clamp(18px,1.5vw,20px)] leading-[1.42]">{description}</p>
+  <slot />
+</header>

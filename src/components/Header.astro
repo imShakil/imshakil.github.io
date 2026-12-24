@@ -1,0 +1,52 @@
+---
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = Astro.url.pathname } = Astro.props;
+
+const navItems = [
+  { href: '/#story', label: 'My story' },
+  { href: '/#help', label: 'Work with me' },
+  { href: '/writing/', label: 'Writing' },
+  { href: '/#hire', label: 'CV' },
+];
+---
+
+<header class="bg-white font-display text-ink">
+  <div class="page-wrap py-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-1 leading-normal">
+    <div class="flex flex-wrap items-baseline gap-x-[18px] gap-y-0.5">
+      <a href="/" class="text-[18px] font-bold tracking-[-0.02em] hover:text-leaf-dark">Mobarak Hosen</a>
+      <!-- The script swaps "Based" for the current time -->
+      <span class="font-dm-mono text-[14px] text-ink-muted"><span id="dhaka-clock">Based</span> in Dhaka</span>
+    </div>
+
+    <nav aria-label="Main" class="flex flex-wrap gap-x-5 text-[16px] font-medium">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          aria-current={currentPath.startsWith(item.href) ? 'page' : undefined}
+          class="py-[9px] hover:text-leaf-dark aria-[current=page]:text-leaf-dark"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const clock = document.getElementById('dhaka-clock');
+  if (clock) {
+    const format = new Intl.DateTimeFormat('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
+      timeZone: 'Asia/Dhaka',
+    });
+    const tick = () => {
+      clock.textContent = format.format(new Date()).toLowerCase();
+    };
+    tick();
+    setInterval(tick, 15000);
+  }
+</script>

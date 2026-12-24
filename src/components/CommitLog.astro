@@ -1,0 +1,99 @@
+---
+type Branch = 'job' | 'project' | 'writing';
+
+interface Entry {
+  branch: Branch;
+  when: string;
+  title: string;
+  text: string;
+  href?: string;
+}
+
+const branches = {
+  job: { x: 14, dot: 'border-leaf', stroke: 'stroke-leaf' },
+  project: { x: 44, dot: 'border-ember', stroke: 'stroke-ember' },
+  writing: { x: 74, dot: 'border-cobalt', stroke: 'stroke-cobalt' },
+};
+
+// Newest first
+const entries: Entry[] = [
+  { branch: 'job', when: 'April 2026, now', title: 'Joined Syftet as a DevOps engineer', text: 'I run deployment and operations for an app called Mindstaq.' },
+  { branch: 'writing', when: 'February 2026', title: 'Explained OAuth, OpenID Connect and SAML', href: 'https://medium.com/@imshakil', text: 'How each one works, and when to use which.' },
+  { branch: 'writing', when: 'January 2026', title: 'Published a full Keycloak production guide', href: 'https://medium.com/@imshakil', text: 'How to stop running your login system in dev mode.' },
+  { branch: 'writing', when: 'October 2025', title: 'Wrote up 90 days of a 100-day DevOps challenge', href: 'https://medium.com/@imshakil', text: 'From Linux basics to production-ready, in public.' },
+  { branch: 'project', when: '2025', title: 'Built Dawrix', href: '/projects/dawrix/', text: 'A gateway that stops services and AI agents from leaking passwords.' },
+  { branch: 'project', when: '2025', title: 'Built Clouds In Click', href: '/projects/clouds-in-click/', text: 'A new cloud server in under 3 minutes. It used to take 2 hours.' },
+  { branch: 'project', when: '2025', title: 'Released pacli on PyPI', href: '/projects/pacli/', text: 'An open-source tool that keeps your secrets on your own machine.' },
+  { branch: 'job', when: 'October 2024', title: 'Moved into DevOps at FusionPulse Tech', text: 'Ran self-hosted GitLab, pipelines and web servers.' },
+  { branch: 'job', when: 'September 2020', title: 'Started in support at Gluu', text: 'Helped companies and open-source users get single sign-on working.' },
+  { branch: 'job', when: 'First commit', title: 'Studied ICT at Islamic University', text: 'Bachelor’s and master’s, in Kushtia, Bangladesh.' },
+];
+
+const last = entries.length - 1;
+
+// Side branches fork from the main line at their oldest entry and merge back at the top.
+const sidePath = (branch: Branch, row: number) => {
+  const { x } = branches[branch];
+  const oldest = entries.findLastIndex((entry) => entry.branch === branch);
+  if (row > oldest) return undefined;
+  if (row === 0) return branch === 'project' ? 'M44 100C44 70 14 80 14 50' : 'M74 100C74 62 14 86 14 50';
+  if (row === oldest) return branch === 'project' ? 'M44 0V50C44 80 14 70 14 100' : 'M74 0V50C74 86 14 62 14 100';
+  return `M${x} 0V100`;
+};
+
+const mainPath = (row: number) => (row === 0 ? 'M14 50V100' : row === last ? 'M14 0V50' : 'M14 0V100');
+
+const rows = entries.map((entry, row) => ({
+  ...entry,
+  ...branches[entry.branch],
+  paths: [
+    { d: sidePath('project', row), stroke: branches.project.stroke },
+    { d: sidePath('writing', row), stroke: branches.writing.stroke },
+    { d: mainPath(row), stroke: branches.job.stroke },
+  ].filter((path) => path.d),
+  isHead: row === 0,
+  // A small dot travels up the main line, one row at a time
+  flowDelay: row > 0 && row < last ? `${((last - row) * 0.7).toFixed(1)}s` : undefined,
+}));
+---
+
+<ol class="flex-[2_1_480px] min-w-0 max-w-full">
+  {rows.map((row) => (
+    <li class="commit flex gap-[clamp(8px,2vw,24px)]">
+      <div aria-hidden="true" class="relative flex-none w-[88px]">
+        <svg
+          viewBox="0 0 88 100"
+          preserveAspectRatio="none"
+          class="absolute inset-0 w-full h-[calc(100%+1px)] overflow-visible"
+          fill="none"
+          stroke-width="5"
+        >
+          {row.paths.map((path) => (
+            <path d={path.d} class={path.stroke} vector-effect="non-scaling-stroke" />
+          ))}
+        </svg>
+        {row.flowDelay && (
+          <span
+            class="animate-rise absolute left-[9px] top-0 size-2.5 -mt-[5px] rounded-full bg-white border-3 border-ink opacity-0"
+            style={`animation-delay: ${row.flowDelay}`}
+          />
+        )}
+        <span
+          class:list={['commit-dot absolute top-1/2 size-6 -mt-3 -ml-3 rounded-full bg-mist border-6', row.dot]}
+          style={`left: ${row.x}px`}
+        />
+        {row.isHead && (
+          <span class="animate-ring absolute left-3.5 top-1/2 size-6 -mt-3 -ml-3 rounded-full border-3 border-leaf opacity-0" />
+        )}
+      </div>
+
+      <div class="commit-text flex-1 min-w-0 py-2.5">
+        <div class="font-dm-mono text-[14px] text-ink-muted">{row.when}</div>
+        <h3 class="mt-0.5 text-[20px] leading-[1.2] font-bold tracking-[-0.02em]">
+          {row.href ? <a href={row.href} class="underline hover:text-leaf-dark">{row.title}</a> : row.title}
+        </h3>
+        <p class="mt-[5px] text-[16px] leading-[1.42] text-ink-soft">{row.text}</p>
+      </div>
+    </li>
+  ))}
+</ol>

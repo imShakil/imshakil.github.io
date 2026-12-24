@@ -1,0 +1,62 @@
+---
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles', ({ data }) => !data.draft);
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: CollectionEntry<'articles'>;
+}
+
+const { article } = Astro.props;
+const { Content, headings } = await article.render();
+
+// Check if this article belongs to a book
+let bookData = undefined;
+if (article.data.bookSlug) {
+  const parentBook = await getEntry('books', article.data.bookSlug);
+  if (parentBook) {
+    // Only step between chapters that are published
+    const published = await getCollection('articles', ({ data }) => !data.draft);
+    const chapters = parentBook.data.chapters.filter((c) => published.some((a) => a.slug === c.slug));
+    const currentIndex = chapters.findIndex((c) => c.slug === article.slug);
+    const prevChapter = currentIndex > 0 && chapters[currentIndex - 1].slug
+      ? { title: chapters[currentIndex - 1].title, slug: chapters[currentIndex - 1].slug! }
+      : undefined;
+    const nextChapter = currentIndex >= 0 && currentIndex < chapters.length - 1 && chapters[currentIndex + 1].slug
+      ? { title: chapters[currentIndex + 1].title, slug: chapters[currentIndex + 1].slug! }
+      : undefined;
+
+    bookData = {
+      title: parentBook.data.title,
+      slug: parentBook.slug,
+      chapterNumber: article.data.chapterNumber,
+      prevChapter,
+      nextChapter,
+    };
+  }
+}
+---
+
+<ArticleLayout
+  title={article.data.title}
+  description={article.data.description}
+  pubDate={article.data.pubDate}
+  updatedDate={article.data.updatedDate}
+  author={article.data.author}
+  category={article.data.category}
+  tags={article.data.tags}
+  readingTime={article.data.readingTime}
+  accessLevel={article.data.accessLevel}
+  headings={headings}
+  book={bookData}
+>
+  <Content />
+</ArticleLayout>
+

@@ -1,0 +1,53 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Newsletter from '@/components/Newsletter.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import { getCollection } from 'astro:content';
+
+const allArticles = await getCollection('articles', ({ data }) => !data.draft);
+const sortedArticles = allArticles.sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
+
+const categories = Array.from(new Set(allArticles.map((a) => a.data.category))).sort();
+---
+
+<BaseLayout
+  title="Writing & Engineering Insights — Mobarak Hosen"
+  description="Technical articles, architectural breakdowns, and engineering guides on Linux, Kubernetes, Terraform, and enterprise IAM."
+>
+  <main>
+    <PageHeader
+      label="Publication"
+      title="Articles & Technical Writing"
+      description="Deep dives into production failure modes, cloud infrastructure automation, container networking, and enterprise identity protocols."
+      color="cobalt"
+    >
+      <p class="meta mt-6">{categories.join(' / ')}</p>
+    </PageHeader>
+
+    <div class="page-wrap pb-[clamp(48px,4.7vw,64px)]">
+      <section aria-label="All articles" class="mb-14 border-t-2 border-mist">
+        {sortedArticles.map((article) => (
+          <ArticleCard
+            title={article.data.title}
+            description={article.data.description}
+            pubDate={article.data.pubDate}
+            category={article.data.category}
+            slug={article.slug}
+            readingTime={article.data.readingTime}
+            accessLevel={article.data.accessLevel}
+            bookSlug={article.data.bookSlug}
+            chapterNumber={article.data.chapterNumber}
+          />
+        ))}
+      </section>
+
+      <Newsletter
+        title="Receive New Articles by Email"
+        text="Join other engineers following this publication. New articles are published when thorough and tested; no low-effort filler."
+      />
+    </div>
+  </main>
+</BaseLayout>

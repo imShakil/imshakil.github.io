@@ -1,0 +1,339 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-dm-mono: "DM Mono", ui-monospace, monospace;
+
+  --color-ink: #17211c;
+  --color-ink-soft: #33423a;
+  --color-ink-muted: #45554c;
+  --color-leaf: #0a8f4f;
+  --color-leaf-dark: #08703e;
+  --color-mint: #a9ebc2;
+  --color-mist: #eef6f0;
+  --color-ember: #ff6b35;
+  --color-cobalt: #2f5bff;
+
+  --animate-ripple: ripple 5s ease-in-out infinite;
+  --animate-rise: rise 7s linear infinite;
+  --animate-ring: ring 2s ease-out infinite;
+
+  --animate-packet: packet 3.2s ease-in-out infinite;
+
+  @keyframes packet {
+    0% { transform: translate(0, 0); opacity: 1; }
+    60% { opacity: 1; }
+    75%, 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+  }
+
+  @keyframes ripple {
+    0%, 30%, 100% { font-weight: 800; }
+    12% { font-weight: 300; }
+  }
+
+  @keyframes rise {
+    0% { top: 100%; opacity: 1; }
+    10% { top: 0; opacity: 1; }
+    10.1%, 100% { top: 0; opacity: 0; }
+  }
+
+  @keyframes ring {
+    from { transform: scale(1); opacity: 0.7; }
+    to { transform: scale(2.6); opacity: 0; }
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    background-color: #ffffff;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+
+  ::selection {
+    background-color: var(--color-mint);
+    color: var(--color-ink);
+  }
+
+  /* Accessibility focus states */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--color-cobalt);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .page-wrap {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 40px);
+  }
+
+  .link {
+    text-decoration: underline;
+  }
+
+  .link:hover {
+    color: var(--color-leaf-dark);
+  }
+
+  .meta {
+    font-family: var(--font-dm-mono);
+    font-size: 14px;
+    color: var(--color-ink-muted);
+  }
+
+  .section-title {
+    font-size: clamp(34px, 3.2vw, 42px);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .pill {
+    display: inline-block;
+    border: 2px solid var(--color-ink);
+    border-radius: 999px;
+    padding: 9px 20px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .pill-solid {
+    background-color: var(--color-ink);
+    color: #ffffff;
+  }
+}
+
+/* Portrait window shutters, hinged on the outer edges */
+.portrait-window {
+  perspective: 900px;
+  view-timeline-name: --portrait;
+}
+
+.shutter {
+  --open: -90deg;
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 50%;
+  transform: rotateY(var(--open));
+  transform-origin: left;
+  border: 10px solid var(--color-leaf-dark);
+  background: repeating-linear-gradient(var(--color-leaf) 0 14px, var(--color-leaf-dark) 14px 17px);
+}
+
+.shutter-right {
+  --open: 90deg;
+  left: auto;
+  right: 0;
+  transform-origin: right;
+}
+
+@keyframes shutter-open {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(var(--open)); }
+}
+
+@keyframes shutter-close {
+  from { transform: rotateY(var(--open)); }
+  to { transform: rotateY(0deg); }
+}
+
+@keyframes commit-text {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes commit-dot {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .shutter {
+    animation: shutter-open 1s 0.25s cubic-bezier(0.5, 0, 0.2, 1) both;
+  }
+
+  /* Scroll-linked motion; browsers without support show the finished state */
+  @supports (animation-timeline: view()) {
+    .shutter {
+      animation:
+        shutter-open 1s 0.25s cubic-bezier(0.5, 0, 0.2, 1) both,
+        shutter-close linear forwards;
+      animation-timeline: auto, --portrait;
+      animation-range: normal, exit 0% exit 65%;
+    }
+
+    .commit {
+      view-timeline-name: --commit;
+    }
+
+    .commit-text,
+    .commit-dot {
+      animation: commit-text linear both;
+      animation-timeline: --commit;
+      animation-range: entry 10% entry 140%;
+    }
+
+    .commit-dot {
+      animation-name: commit-dot;
+    }
+  }
+}
+
+/* Long-form text for articles, projects and books */
+.prose-editorial {
+  color: var(--color-ink);
+  line-height: 1.6;
+  font-size: 17px;
+  overflow-wrap: break-word;
+}
+
+.prose-editorial > :first-child {
+  margin-top: 0;
+}
+
+.prose-editorial p {
+  margin-block: 1.15em;
+}
+
+.prose-editorial h1,
+.prose-editorial h2,
+.prose-editorial h3,
+.prose-editorial h4 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.prose-editorial h2 {
+  font-size: clamp(24px, 2.1vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-top: 1.7em;
+  margin-bottom: 0.6em;
+}
+
+.prose-editorial h3 {
+  font-size: 20px;
+  margin-top: 1.7em;
+  margin-bottom: 0.5em;
+}
+
+.prose-editorial a {
+  text-decoration: underline;
+}
+
+.prose-editorial a:hover {
+  color: var(--color-leaf-dark);
+}
+
+.prose-editorial blockquote {
+  margin: 1.5em 0;
+  padding: 4px 24px;
+  border-radius: 20px;
+  background-color: var(--color-mint);
+}
+
+.prose-editorial ul,
+.prose-editorial ol {
+  margin: 1.15em 0;
+  padding-left: 1.4em;
+}
+
+.prose-editorial ul {
+  list-style: disc;
+}
+
+.prose-editorial ol {
+  list-style: decimal;
+}
+
+.prose-editorial li {
+  margin: 0.4em 0;
+}
+
+.prose-editorial li::marker {
+  color: var(--color-leaf);
+  font-weight: 700;
+}
+
+.prose-editorial code {
+  font-family: var(--font-dm-mono);
+  font-size: 0.875em;
+  background-color: var(--color-mist);
+  padding: 0.15em 0.35em;
+  border-radius: 6px;
+}
+
+.prose-editorial pre {
+  margin: 1.5em 0;
+  padding: 56px 24px 24px;
+  border-radius: 20px;
+  overflow-x: auto;
+  background-color: var(--color-ink) !important;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Menlo and friends keep box-drawing diagrams aligned; DM Mono lacks those glyphs */
+.prose-editorial pre code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  color: #eef6f0;
+}
+
+.prose-editorial img {
+  border-radius: 20px;
+  margin: 2em 0;
+  max-width: 100%;
+  height: auto;
+}
+
+.prose-editorial hr {
+  border: 0;
+  border-top: 2px solid var(--color-mist);
+  margin: 2.5em 0;
+}
+
+.prose-editorial table {
+  display: block;
+  overflow-x: auto;
+  margin: 1.5em 0;
+}
+
+.prose-editorial th,
+.prose-editorial td {
+  padding: 10px 16px 10px 0;
+  text-align: left;
+  border-bottom: 2px solid var(--color-mist);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

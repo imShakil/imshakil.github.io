@@ -1,0 +1,104 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BookCover from '@/components/BookCover.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const books = await getCollection('books');
+  return books.map((book) => ({
+    params: { slug: book.slug },
+    props: { book },
+  }));
+}
+
+interface Props {
+  book: CollectionEntry<'books'>;
+}
+
+const { book } = Astro.props;
+const { Content } = await book.render();
+
+// Chapters can name an article that isn't published yet
+const articles = await getCollection('articles', ({ data }) => !data.draft);
+const articleSlugs = new Set<string>(articles.map((article) => article.slug));
+const chapters = book.data.chapters.map((chapter) => ({
+  ...chapter,
+  isReadable: Boolean(chapter.slug && articleSlugs.has(chapter.slug)),
+}));
+const readable = chapters.filter((chapter) => chapter.isReadable);
+
+const formattedDate = new Intl.DateTimeFormat('en-US', {
+  month: 'long',
+  year: 'numeric',
+}).format(book.data.pubDate);
+---
+
+<BaseLayout
+  title={`${book.data.title} — Technical Series`}
+  description={book.data.description}
+>
+  <main>
+    <article>
+      <div class="page-wrap pb-[clamp(40px,4.2vw,56px)] lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:grid-rows-[auto_1fr] lg:gap-x-14">
+        <PageHeader
+          nested
+          title={book.data.title}
+          description={book.data.description}
+          color="cobalt"
+          breadcrumb={[{ label: 'Books & Series', href: '/books/' }]}
+        >
+          <p class="meta mt-6">{book.data.category}, {book.data.difficulty} level, {book.data.status}</p>
+          <p class="meta mt-1">By {book.data.author}, published {formattedDate}, {book.data.chapters.length} chapters</p>
+        </PageHeader>
+
+        <aside class="mb-10 max-w-[320px] lg:mb-0 lg:pt-[clamp(20px,2.4vw,32px)] lg:col-start-2 lg:row-start-1 lg:row-span-2">
+          <div class="lg:sticky lg:top-8">
+            <BookCover title={book.data.title} chapters={chapters.map((chapter) => chapter.isReadable)} />
+            <p class="mt-5 font-semibold">{readable.length} of {chapters.length} chapters ready to read</p>
+            {readable.length > 0 && (
+              <a href={`/writing/${readable[0].slug}/`} class="pill pill-solid mt-3">Start with chapter {readable[0].number}</a>
+            )}
+          </div>
+        </aside>
+
+        <div class="prose-editorial max-w-[680px]">
+          <Content />
+        </div>
+      </div>
+
+      <section class="bg-mist">
+        <div class="page-wrap py-[clamp(48px,4.7vw,64px)] flex flex-wrap items-start gap-x-14 gap-y-9">
+          <div class="flex-[1_1_300px] min-w-0">
+            <h2 class="section-title">Table of Contents &amp; Chapters</h2>
+            <p class="mt-5">Sequential reading order</p>
+            <a href="/books/" class="link inline-block mt-6 font-semibold">Back to all books &amp; series</a>
+          </div>
+          <ol class="flex-[2_1_480px] min-w-0 max-w-full">
+            {chapters.map((chapter) => {
+              const { isReadable } = chapter;
+              return (
+                <li class="flex gap-[clamp(14px,2vw,28px)] py-2.5">
+                  <span aria-hidden="true" class:list={['flex-none w-[1.3em] text-[34px] leading-none font-extrabold tracking-[-0.04em]', isReadable ? 'text-cobalt' : 'text-ink-muted']}>
+                    {chapter.number}
+                  </span>
+                  <div class="flex-1 min-w-0">
+                    <h3 class="text-[20px] leading-[1.2] font-bold tracking-[-0.02em]">
+                      {isReadable ? <a href={`/writing/${chapter.slug}/`} class="link">{chapter.title}</a> : chapter.title}
+                    </h3>
+                    {chapter.description && <p class="mt-[5px] text-[16px] leading-[1.42] text-ink-soft">{chapter.description}</p>}
+                    {(!isReadable || chapter.accessLevel !== 'public') && (
+                      <p class="meta mt-1.5">
+                        {[!isReadable && 'In preparation', chapter.accessLevel !== 'public' && `${chapter.accessLevel} access`].filter(Boolean).join(', ')}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+    </article>
+  </main>
+</BaseLayout>

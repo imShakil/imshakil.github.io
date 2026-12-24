@@ -1,0 +1,41 @@
+---
+import BookCover from '@/components/BookCover.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  slug: string;
+  category: string;
+  difficulty: string;
+  status: string;
+  /** One entry per chapter, true when it can be read */
+  chapters: boolean[];
+}
+
+const {
+  title,
+  description,
+  slug,
+  category,
+  difficulty,
+  status,
+  chapters,
+} = Astro.props;
+---
+
+<article class="bg-mint rounded-[28px] p-[clamp(20px,2vw,28px)] flex flex-wrap items-center gap-x-14 gap-y-7">
+  <div class="flex-[0_1_260px]">
+    <BookCover title={title} chapters={chapters} />
+  </div>
+  <div class="flex-[1_1_300px] min-w-0">
+    <p class="meta text-ink">{category}, {difficulty}, {status}</p>
+    <h2 class="mt-2 text-[clamp(28px,3.2vw,42px)] leading-[1.02] font-extrabold tracking-[-0.04em]">
+      <a href={`/books/${slug}/`} class="hover:underline">{title}</a>
+    </h2>
+    <p class="mt-4 mb-6 max-w-[34em]">{description}</p>
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+      <a href={`/books/${slug}/`} class="pill pill-solid" aria-label={`Explore series: ${title}`}>Explore series</a>
+      <span class="font-semibold">{chapters.filter(Boolean).length} of {chapters.length} chapters ready</span>
+    </div>
+  </div>
+</article>

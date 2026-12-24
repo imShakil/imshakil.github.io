@@ -1,0 +1,110 @@
+---
+const asks = [
+  {
+    ask: 'A customer wants SSO',
+    reply: 'I spent four years on exactly this. I’d look at how people log in today, then connect your app to Okta, Azure AD or Google. Usually 1 to 3 weeks.',
+    draft: 'Hi Mobarak, a customer needs single sign-on. Our app is built with ...',
+  },
+  {
+    ask: 'Our cloud bill is too high',
+    reply: 'First I’d find what’s running that nobody needs. Then I’d put the rest into Terraform so it stays tidy. Usually 1 to 4 weeks.',
+    draft: 'Hi Mobarak, our cloud bill has reached about ... a month. We’re on ...',
+  },
+  {
+    ask: 'Deploying is stressful',
+    reply: 'I’d follow one release from start to finish and see where it hurts. Then I’d automate that path, with a safe way back. Usually 1 to 2 weeks.',
+    draft: 'Hi Mobarak, we still deploy by hand and it takes about ...',
+  },
+  {
+    ask: 'I have a job for you',
+    reply: 'Great, tell me about the team and what you’re building. My CV and GitHub are just below if you’d like a look first.',
+    draft: 'Hi Mobarak, we’re hiring for a ... role at ...',
+  },
+  {
+    ask: 'Just saying hi',
+    reply: 'Hi! Questions about Keycloak, DevOps or getting started are always welcome.',
+    draft: 'Hi Mobarak, I found your site and ...',
+  },
+];
+
+const whatsappUrl = 'https://wa.me/8801560060877';
+const mailUrl = 'mailto:shakilops.dev@gmail.com';
+const first = asks[0];
+---
+
+<section id="help" class="page-wrap py-[clamp(48px,4.7vw,64px)] flex flex-wrap items-start gap-x-14 gap-y-10">
+  <div class="flex-[1_1_420px] min-w-0">
+    <h2 class="section-title">What’s on your mind?</h2>
+    <p class="mt-5 max-w-[27em]">Pick the closest one. I’ll tell you what I’d do first, and it comes straight to me.</p>
+    <div class="mt-[26px] flex flex-col items-start gap-2.5">
+      {asks.map((item, index) => (
+        <button
+          type="button"
+          aria-pressed={index === 0 ? 'true' : 'false'}
+          data-ask={item.ask}
+          data-reply={item.reply}
+          data-draft={item.draft}
+          class="min-h-11 px-[18px] py-[9px] rounded-full border-2 border-ink bg-white text-left font-semibold leading-[1.3] cursor-pointer aria-pressed:bg-ink aria-pressed:text-white"
+        >
+          {item.ask}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="flex-[1.1_1_440px] min-w-0 max-w-full bg-mint rounded-[28px] p-[clamp(20px,2vw,28px)]">
+    <p id="ask-reply" aria-live="polite" class="min-h-[5.4em] text-[20px] leading-[1.35] font-medium">{first.reply}</p>
+    <label for="hello" class="block mt-[22px] text-[15px] font-bold">Your message</label>
+    <textarea
+      id="hello"
+      rows="3"
+      class="block w-full mt-2 px-4 py-3 text-[16px] leading-[1.4] bg-white border-2 border-ink rounded-2xl resize-y"
+      set:text={first.draft}
+    />
+    <div class="mt-3.5 flex flex-wrap gap-2.5">
+      <a id="send-whatsapp" href={`${whatsappUrl}?text=${encodeURIComponent(first.draft)}`} class="pill pill-solid flex-[1_1_200px]">
+        Send on WhatsApp
+      </a>
+      <a
+        id="send-email"
+        href={`${mailUrl}?subject=${encodeURIComponent(first.ask)}&body=${encodeURIComponent(first.draft)}`}
+        class="pill flex-[1_1_150px] hover:text-leaf-dark"
+      >
+        Send by email
+      </a>
+    </div>
+    <p class="mt-4 text-[16px]">
+      Prefer to talk? <a href="https://cal.com/mhops.dev/15min" class="font-semibold underline hover:text-leaf-dark">Book 15 minutes with me</a>, free.
+    </p>
+  </div>
+</section>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('button[data-ask]');
+  const reply = document.getElementById('ask-reply');
+  const message = document.querySelector<HTMLTextAreaElement>('#hello');
+  const whatsapp = document.querySelector<HTMLAnchorElement>('#send-whatsapp');
+  const email = document.querySelector<HTMLAnchorElement>('#send-email');
+
+  if (reply && message && whatsapp && email) {
+    const updateLinks = () => {
+      const subject = document.querySelector<HTMLButtonElement>('button[data-ask][aria-pressed="true"]')?.dataset.ask ?? '';
+      const body = encodeURIComponent(message.value);
+      whatsapp.href = `${whatsapp.href.split('?')[0]}?text=${body}`;
+      email.href = `${email.href.split('?')[0]}?subject=${encodeURIComponent(subject)}&body=${body}`;
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+        reply.textContent = button.dataset.reply ?? '';
+        message.value = button.dataset.draft ?? '';
+        updateLinks();
+      });
+    });
+
+    message.addEventListener('input', updateLinks);
+    // Browsers can restore typed text on reload
+    updateLinks();
+  }
+</script>

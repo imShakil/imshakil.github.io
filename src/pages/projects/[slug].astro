@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import CloudsDiagram from '@/components/diagrams/CloudsDiagram.astro';
+import DawrixDiagram from '@/components/diagrams/DawrixDiagram.astro';
+import PacliDiagram from '@/components/diagrams/PacliDiagram.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
@@ -18,6 +21,13 @@ interface Props {
 const { project } = Astro.props;
 const { Content } = await project.render();
 
+const diagrams: Record<string, typeof DawrixDiagram | undefined> = {
+  dawrix: DawrixDiagram,
+  'clouds-in-click': CloudsDiagram,
+  pacli: PacliDiagram,
+};
+const Diagram = diagrams[project.slug];
+
 const summary = [
   { title: 'Problem', text: project.data.problem },
   { title: 'Technical Approach', text: project.data.approach },
@@ -31,24 +41,32 @@ const summary = [
 >
   <main>
     <article>
-      <PageHeader
-        title={project.data.title}
-        description={project.data.description}
-        color="ember"
-        breadcrumb={[{ label: 'Projects', href: '/projects/' }]}
-      >
-        <p class="meta mt-6">{[project.data.category, project.data.status, project.data.year].filter(Boolean).join(', ')}</p>
-        {(project.data.githubUrl || project.data.demoUrl) && (
-          <div class="mt-7 flex flex-wrap gap-3">
-            {project.data.githubUrl && (
-              <a href={project.data.githubUrl} target="_blank" rel="noopener noreferrer" class="pill pill-solid">Source code on GitHub</a>
-            )}
-            {project.data.demoUrl && (
-              <a href={project.data.demoUrl} target="_blank" rel="noopener noreferrer" class="pill hover:text-leaf-dark">Live release</a>
-            )}
+      <div class:list={['page-wrap', Diagram && 'lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-x-14']}>
+        <PageHeader
+          nested
+          title={project.data.title}
+          description={project.data.description}
+          color="ember"
+          breadcrumb={[{ label: 'Projects', href: '/projects/' }]}
+        >
+          <p class="meta mt-6">{[project.data.category, project.data.status, project.data.year].filter(Boolean).join(', ')}</p>
+          {(project.data.githubUrl || project.data.demoUrl) && (
+            <div class="mt-7 flex flex-wrap gap-3">
+              {project.data.githubUrl && (
+                <a href={project.data.githubUrl} target="_blank" rel="noopener noreferrer" class="pill pill-solid">Source code on GitHub</a>
+              )}
+              {project.data.demoUrl && (
+                <a href={project.data.demoUrl} target="_blank" rel="noopener noreferrer" class="pill hover:text-leaf-dark">Live release</a>
+              )}
+            </div>
+          )}
+        </PageHeader>
+        {Diagram && (
+          <div class="max-w-[400px] pb-[clamp(32px,3vw,40px)] lg:pt-[clamp(20px,2.4vw,32px)]">
+            <Diagram />
           </div>
         )}
-      </PageHeader>
+      </div>
 
       {summary.length > 0 && (
         <div class="bg-mist">

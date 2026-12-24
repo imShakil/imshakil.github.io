@@ -1,0 +1,60 @@
+---
+import DiagramFrame from './DiagramFrame.astro';
+
+const clouds = [
+  { name: 'AWS', x: 10 },
+  { name: 'Google Cloud', x: 200 },
+];
+const servers = clouds.flatMap((cloud, column) =>
+  [0, 1].map((row) => ({ x: cloud.x + 20, y: 52 + row * 60, delay: (column + row * 2) * 0.3 })),
+);
+---
+
+<DiagramFrame caption="Servers start on request, then get removed when their time is up.">
+  {clouds.map((cloud) => (
+    <>
+      <rect x={cloud.x} y="10" width="170" height="172" rx="24" class="fill-white" />
+      <text x={cloud.x + 85} y="37" text-anchor="middle" class="fill-ink">{cloud.name}</text>
+    </>
+  ))}
+  {servers.map((server) => (
+    <>
+      <rect x={server.x} y={server.y} width="130" height="48" rx="12" fill="none" class="stroke-ink-muted" stroke-width="2" stroke-dasharray="3 6" />
+      <g class="server" style={`animation-delay: ${server.delay}s`}>
+        <rect x={server.x - 1} y={server.y - 1} width="132" height="50" rx="13" class="fill-ink" />
+        <path d={`M${server.x + 18} ${server.y + 17}h56M${server.x + 18} ${server.y + 31}h36`} class="stroke-white" stroke-width="5" stroke-linecap="round" />
+        <circle cx={server.x + 108} cy={server.y + 24} r="7" class="fill-mint" />
+      </g>
+    </>
+  ))}
+  <text x="10" y="216" class="fill-ink">Time left</text>
+  <rect x="10" y="228" width="360" height="14" rx="7" class="fill-white" />
+  <rect x="10" y="228" width="360" height="14" rx="7" class="time fill-ember" />
+</DiagramFrame>
+
+<style>
+  .server, .time {
+    transform-box: fill-box;
+    animation: 8s ease-in-out infinite backwards;
+  }
+  .server {
+    transform-origin: center;
+    animation-name: server;
+  }
+  .time {
+    transform-origin: left;
+    animation-name: time;
+  }
+
+  @keyframes server {
+    0%, 6% { transform: scale(0); }
+    12% { transform: scale(1.05); }
+    15%, 78% { transform: scale(1); }
+    84%, 100% { transform: scale(0); }
+  }
+  @keyframes time {
+    0%, 6% { transform: scaleX(0); }
+    18% { transform: scaleX(1); animation-timing-function: linear; }
+    78%, 100% { transform: scaleX(0); }
+  }
+</style>

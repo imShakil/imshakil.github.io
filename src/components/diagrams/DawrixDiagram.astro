@@ -1,0 +1,76 @@
+---
+import DiagramFrame from './DiagramFrame.astro';
+---
+
+<DiagramFrame caption="Known callers get a short-lived token for the service. Unknown callers are turned away.">
+  <path d="M78 135H302" class="stroke-ink-muted" stroke-width="2" stroke-dasharray="3 7" />
+
+  <circle cx="40" cy="135" r="10" class="known fill-ember" />
+  <circle cx="40" cy="135" r="10" class="unknown fill-ink" />
+  <circle cx="266" cy="135" r="10" class="issued fill-cobalt" />
+
+  <g class="fill-white stroke-ink" stroke-width="2">
+    <rect x="2" y="100" width="76" height="70" rx="18" />
+    <rect x="302" y="100" width="76" height="70" rx="18" />
+  </g>
+  <path d="M150 190V110a40 40 0 0 1 80 0V190Z" class="fill-leaf" />
+  <circle cx="190" cy="128" r="10" class="fill-white" />
+  <path d="M190 128V156" class="stroke-white" stroke-width="8" stroke-linecap="round" />
+
+  <g class="fill-ink" text-anchor="middle">
+    <text x="40" y="140">Caller</text>
+    <text x="340" y="140">Service</text>
+    <text x="190" y="216">Dawrix</text>
+  </g>
+
+  <g class="allow">
+    <circle cx="190" cy="38" r="17" class="fill-mint" />
+    <path d="M182 38l6 6 11-12" fill="none" class="stroke-ink" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g class="deny">
+    <circle cx="190" cy="38" r="17" class="fill-ember" />
+    <path d="M184 32l12 12M196 32l-12 12" class="stroke-ink" stroke-width="3" stroke-linecap="round" />
+  </g>
+</DiagramFrame>
+
+<style>
+  .known, .unknown, .issued, .allow, .deny {
+    animation: 7s ease-in-out infinite;
+  }
+  .allow, .deny {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .deny { opacity: 0; }
+
+  .known { animation-name: known; }
+  .issued { animation-name: issued; }
+  .unknown { animation-name: unknown; }
+  .allow { animation-name: allow; }
+  .deny { animation-name: deny; }
+
+  @keyframes known {
+    0%, 3% { transform: translateX(0); }
+    22%, 100% { transform: translateX(150px); }
+  }
+  @keyframes issued {
+    0%, 27% { transform: translateX(-76px); opacity: 0; }
+    28% { transform: translateX(-76px); opacity: 1; }
+    47%, 100% { transform: translateX(74px); opacity: 1; }
+  }
+  @keyframes unknown {
+    0%, 54% { transform: translateX(0); }
+    68%, 74% { transform: translateX(99px); }
+    88%, 100% { transform: translateX(0); }
+  }
+  @keyframes allow {
+    0%, 20% { transform: scale(0); }
+    25%, 48% { transform: scale(1); }
+    53%, 100% { transform: scale(0); }
+  }
+  @keyframes deny {
+    0%, 67% { transform: scale(0); opacity: 1; }
+    71%, 90% { transform: scale(1); opacity: 1; }
+    95%, 100% { transform: scale(0); opacity: 1; }
+  }
+</style>

@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+---
+
+<BaseLayout title="Page not found" description="This page doesn't exist.">
+  <main>
+    <PageHeader
+      label="404"
+      title="Nothing at this address"
+      description="The page may have moved, or the link has a typo."
+      color="ember"
+    >
+      <div class="mt-6 actions">
+        <a href="/" class="pill pill-solid">Go to the home page</a>
+        <a href="/projects/" class="pill hover:text-leaf-dark">See my projects</a>
+      </div>
+    </PageHeader>
+  </main>
+</BaseLayout>

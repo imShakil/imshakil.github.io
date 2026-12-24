@@ -1,8 +1,12 @@
 ---
 import DiagramFrame from './DiagramFrame.astro';
+
+interface Props {
+  compact?: boolean;
+}
 ---
 
-<DiagramFrame caption="Known callers get a short-lived token for the service. Unknown callers are turned away.">
+<DiagramFrame caption="Agents with permission get through to their tools. The rest are turned away, and every call is logged." {...Astro.props}>
   <path d="M78 135H302" class="stroke-ink-muted" stroke-width="2" stroke-dasharray="3 7" />
 
   <circle cx="40" cy="135" r="10" class="known fill-ember" />
@@ -18,9 +22,9 @@ import DiagramFrame from './DiagramFrame.astro';
   <path d="M190 128V156" class="stroke-white" stroke-width="8" stroke-linecap="round" />
 
   <g class="fill-ink" text-anchor="middle">
-    <text x="40" y="140">Caller</text>
-    <text x="340" y="140">Service</text>
-    <text x="190" y="216">Dawrix</text>
+    <text x="40" y="140">AI agent</text>
+    <text x="340" y="140">Tools</text>
+    <text x="190" y="216">Dwarix</text>
   </g>
 
   <g class="allow">

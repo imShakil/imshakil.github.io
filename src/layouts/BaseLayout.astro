@@ -20,6 +20,7 @@ const {
 } = Astro.props;
 
 const siteUrl = 'https://mhosen.com';
+const previewImage = `${siteUrl}/og.png`;
 const fullTitle = title.includes('Mobarak Hosen') ? title : `${title} — Mobarak Hosen`;
 ---
 
@@ -48,11 +49,16 @@ const fullTitle = title.includes('Mobarak Hosen') ? title : `${title} — Mobara
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={previewImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hi, I’m Mobarak. DevOps engineer in Dhaka." />
     <meta property="og:site_name" content="Mobarak Hosen" />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={previewImage} />
     <meta name="twitter:url" content={canonicalUrl} />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />

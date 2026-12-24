@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
+import PortraitWindow from '@/components/PortraitWindow.astro';
 
 const verifiedExperiences = [
   {
@@ -41,17 +42,21 @@ const verifiedExperiences = [
 const educationHistory = [
   {
     degree: "Master of Engineering in Information and Communication Technology (ICT)",
-    institution: "Islamic University, Bangladesh",
+    institution: "Islamic University",
     location: "Kushtia, Bangladesh",
   },
   {
     degree: "Bachelor of Science in Information and Communication Technology (ICT)",
-    institution: "Islamic University, Bangladesh",
+    institution: "Islamic University",
     location: "Kushtia, Bangladesh",
   },
 ];
 
 const skillCategories = [
+  {
+    category: "AI Agents & Automation",
+    skills: ["AI Agents", "Model Context Protocol (MCP)", "n8n", "Agent identity and access control", "LLM tool calling", "Ollama", "DVC", "MLflow"],
+  },
   {
     category: "Identity & Access Management",
     skills: ["SAML 2.0", "OAuth 2.0", "OpenID Connect", "Single Sign-On (SSO)", "Keycloak", "Gluu Server", "LDAP", "RBAC"],
@@ -80,33 +85,39 @@ const skillCategories = [
   description="Professional background, technical experience, and engineering interests of Mobarak Hosen."
 >
   <main>
-    <PageHeader
-      label="Profile"
-      title="Mobarak Hosen"
-      description="Cloud, DevOps & Infrastructure Engineer specializing in Linux systems, infrastructure automation, container orchestration, and enterprise Identity & Access Management (IAM)."
-    >
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a href="/resume/Mobarak_Hosen_Resume.pdf" download class="pill pill-solid">Download my CV</a>
-        <a href="https://github.com/imshakil" target="_blank" rel="noopener noreferrer" class="pill hover:text-leaf-dark">GitHub</a>
-        <a href="https://linkedin.com/in/imshakil" target="_blank" rel="noopener noreferrer" class="pill hover:text-leaf-dark">LinkedIn</a>
+    <div class="page-wrap lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:items-center lg:gap-x-14">
+      <PageHeader
+        nested
+        label="About me"
+        title="I started with locked-out users."
+        description="For over four years I helped people whose logins had stopped working. Now I run deployments at Syftet, and build security tools for developers and AI agents."
+      >
+        <div class="mt-6 actions">
+          <a href="/resume/Mobarak_Hosen_Resume.pdf" download class="pill pill-solid max-sm:w-full">Download my CV</a>
+          <a href="https://github.com/imshakil" target="_blank" rel="noopener noreferrer" class="pill hover:text-leaf-dark">GitHub</a>
+          <a href="https://linkedin.com/in/imshakil" target="_blank" rel="noopener noreferrer" class="pill hover:text-leaf-dark">LinkedIn</a>
+        </div>
+      </PageHeader>
+      <div class="w-full max-w-[240px] lg:max-w-none mx-auto pb-[clamp(32px,3vw,40px)] lg:pt-[clamp(20px,2.4vw,32px)]">
+        <PortraitWindow />
       </div>
-    </PageHeader>
+    </div>
 
     <!-- Focus -->
     <section class="page-wrap pt-6 pb-[clamp(48px,4.7vw,64px)] flex flex-wrap items-start gap-x-14 gap-y-8">
-      <h2 class="section-title flex-[1_1_300px] min-w-0">Engineering Focus</h2>
+      <h2 class="section-title flex-[1_1_300px] min-w-0">How I like to work</h2>
       <div class="prose-editorial flex-[2_1_480px] min-w-0">
         <p>
-          I have spent over five years working across enterprise support, systems administration, and DevOps. My technical path began in deep identity federation at <strong>Gluu Federation</strong>, troubleshooting SAML, OAuth 2.0, and directory integrations for enterprise customers.
+          I started in support at <strong>Gluu</strong>, fixing SAML, OAuth 2.0 and directory problems for companies whose staff couldn’t sign in. That’s where I learned how systems really fail.
         </p>
         <p>
-          Over time, that foundation expanded into infrastructure automation, continuous integration, and cloud architecture. I believe that reliable infrastructure is built on clarity, declarative definitions, and rigorous observability. Every system I design prioritizes:
+          From there I moved into servers, pipelines and cloud. These days I try to stick to four things:
         </p>
         <ul>
-          <li><strong>Declarative Automation</strong>: Infrastructure codified in Terraform and version-controlled.</li>
-          <li><strong>Zero-Trust Security</strong>: Least privilege access controls, rotated secrets, and federated identity boundaries.</li>
-          <li><strong>Low-Maintenance Architecture</strong>: Avoiding accidental complexity and unnecessary dependencies.</li>
-          <li><strong>Repeatable Delivery</strong>: Automated CI/CD testing and zero-downtime rolling container releases.</li>
+          <li><strong>Write it down as code.</strong> Infrastructure lives in Terraform and Git, not in someone’s memory.</li>
+          <li><strong>Give the least access that works.</strong> That goes for people, servers and AI agents.</li>
+          <li><strong>Keep it simple.</strong> Fewer moving parts means fewer things to fix later.</li>
+          <li><strong>Make releases boring.</strong> Test them automatically, and roll them out without downtime.</li>
         </ul>
       </div>
     </section>
@@ -114,7 +125,7 @@ const skillCategories = [
     <!-- Experience and education -->
     <section class="bg-mist">
       <div class="page-wrap py-[clamp(48px,4.7vw,64px)] flex flex-wrap items-start gap-x-14 gap-y-9">
-        <h2 class="section-title flex-[1_1_300px] min-w-0">Work Experience</h2>
+        <h2 class="section-title flex-[1_1_300px] min-w-0">Where I’ve worked</h2>
         <ol class="flex-[2_1_480px] min-w-0 max-w-full">
           {verifiedExperiences.map((job, index) => (
             <li class="relative pl-[clamp(40px,5vw,60px)] pb-8 last:pb-0">
@@ -135,7 +146,7 @@ const skillCategories = [
     </section>
 
     <section class="page-wrap pt-[clamp(48px,4.7vw,64px)] flex flex-wrap items-start gap-x-14 gap-y-8">
-      <h2 class="section-title flex-[1_1_300px] min-w-0">Education</h2>
+      <h2 class="section-title flex-[1_1_300px] min-w-0">What I studied</h2>
       <div class="flex-[2_1_480px] min-w-0 flex flex-col gap-7">
         {educationHistory.map((edu) => (
           <div>
@@ -148,7 +159,7 @@ const skillCategories = [
 
     <!-- Skills -->
     <section class="page-wrap py-[clamp(48px,4.7vw,64px)] flex flex-wrap items-start gap-x-14 gap-y-8">
-      <h2 class="section-title flex-[1_1_300px] min-w-0">Technical Competencies</h2>
+      <h2 class="section-title flex-[1_1_300px] min-w-0">What I work with</h2>
       <dl class="flex-[2_1_480px] min-w-0 flex flex-col gap-7">
         {skillCategories.map((group) => (
           <div>
@@ -163,12 +174,12 @@ const skillCategories = [
     <section class="bg-ember">
       <div class="page-wrap py-[clamp(44px,4.2vw,56px)] flex flex-wrap items-end justify-between gap-x-14 gap-y-8">
         <div class="flex-[1_1_480px] min-w-0">
-          <h2 class="section-title">Get in Touch</h2>
+          <h2 class="section-title">Say hello</h2>
           <p class="mt-5 max-w-[31em] text-[18px] leading-[1.42]">
-            I am always open to discussions regarding cloud infrastructure architectures, open-source tooling, or collaborative engineering writing.
+            Happy to talk about logins, cloud, AI agents or open source. If you’re stuck on something, tell me about it.
           </p>
         </div>
-        <div class="flex flex-wrap gap-3">
+        <div class="actions">
           <a href="mailto:shakilops.dev@gmail.com" class="pill pill-solid">Send an email</a>
           <a href="https://linkedin.com/in/imshakil" target="_blank" rel="noopener noreferrer" class="pill">Connect on LinkedIn</a>
         </div>

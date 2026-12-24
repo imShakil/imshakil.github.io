@@ -1,0 +1,44 @@
+---
+const aiLinks = [
+  { label: 'Dwarix', href: '/projects/dwarix/' },
+  { label: 'MCP chat app', href: 'https://github.com/imshakil/mcp-server-express-ollama' },
+];
+
+const aiSkills = ['AI Agents', 'MCP', 'n8n', 'LLM tool calling', 'Ollama', 'DVC', 'MLflow'];
+
+const groups = [
+  { title: 'Logins and identity', skills: ['SAML', 'OAuth 2.0', 'OpenID Connect', 'Keycloak', 'Gluu', 'Okta', 'LDAP'] },
+  { title: 'Cloud', skills: ['AWS', 'Azure', 'Google Cloud', 'Terraform', 'Ansible'] },
+  { title: 'Containers and releases', skills: ['Docker', 'Kubernetes', 'ArgoCD', 'GitLab CI', 'GitHub Actions', 'Jenkins'] },
+  { title: 'Systems', skills: ['Linux', 'Nginx', 'Python', 'Bash', 'Prometheus', 'Grafana'] },
+];
+---
+
+<section id="skills" class="bg-ink text-white">
+  <div class="page-wrap py-[clamp(48px,4.7vw,64px)] flex flex-wrap items-start gap-x-14 gap-y-9">
+    <div class="flex-[1_1_300px] min-w-0">
+      <h2 class="section-title">What I work with</h2>
+      <p class="mt-5 max-w-[24em]">Logins and servers for years. Lately, the same problems for AI agents: who are they, and what are they allowed to touch?</p>
+    </div>
+    <div class="flex-[2_1_480px] min-w-0 max-w-full">
+      <div class="bg-mint text-ink rounded-[28px] p-[clamp(20px,2vw,28px)]">
+        <h3 class="text-[clamp(24px,2.1vw,28px)] leading-[1.05] font-extrabold tracking-[-0.03em]">AI agents and automation</h3>
+        <p class="mt-3 max-w-[36em]">
+          I’m building Dwarix, a gateway that gives every AI agent its own identity and a limited set of tools. I also connect language models to real apps through MCP, and automate routine work with n8n.
+        </p>
+        <p class="mt-3 font-semibold">{aiSkills.join(', ')}</p>
+        <ul class="mt-2 -mb-2 flex flex-wrap gap-x-5">
+          {aiLinks.map((link) => <li><a href={link.href} class="link tap">{link.label}</a></li>)}
+        </ul>
+      </div>
+      <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-7">
+        {groups.map((group) => (
+          <div>
+            <dt class="text-[20px] leading-[1.2] font-bold tracking-[-0.02em]">{group.title}</dt>
+            <dd class="mt-1.5 text-[16px] leading-[1.5] text-mint">{group.skills.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

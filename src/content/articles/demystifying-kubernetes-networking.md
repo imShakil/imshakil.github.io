@@ -95,7 +95,7 @@ iptables -t nat -L KUBE-SERVICES -n -v
 ```
 
 ### IPVS and eBPF (Cilium)
-Modern high-scale clusters replace `iptables` (which has $O(n)$ rule evaluation latency) with IPVS ($O(1)$ hash tables) or eBPF programs attached directly to network sockets (`tc` / `xdp`), providing microsecond connection handling even with tens of thousands of services.
+Modern high-scale clusters replace `iptables` (which has O(n) rule evaluation latency) with IPVS (O(1) hash tables) or eBPF programs attached directly to network sockets (`tc` / `xdp`), providing microsecond connection handling even with tens of thousands of services.
 
 ---
 

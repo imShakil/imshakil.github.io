@@ -1,6 +1,10 @@
 ---
 import DiagramFrame from './DiagramFrame.astro';
 
+interface Props {
+  compact?: boolean;
+}
+
 const clouds = [
   { name: 'AWS', x: 10 },
   { name: 'Google Cloud', x: 200 },
@@ -10,7 +14,7 @@ const servers = clouds.flatMap((cloud, column) =>
 );
 ---
 
-<DiagramFrame caption="Servers start on request, then get removed when their time is up.">
+<DiagramFrame caption="Servers start on request, then get removed when their time is up." {...Astro.props}>
   {clouds.map((cloud) => (
     <>
       <rect x={cloud.x} y="10" width="170" height="172" rx="24" class="fill-white" />

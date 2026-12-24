@@ -16,9 +16,9 @@ const categories = Array.from(new Set(allProjects.map((p) => p.data.category))).
 >
   <main>
     <PageHeader
-      label="Portfolio"
-      title="Engineering Projects"
-      description="Real-world infrastructure architectures, zero-trust security gateways, container pipelines, and published developer CLIs."
+      label="Things I built"
+      title="Projects"
+      description="A gateway for AI agents, a secrets manager you can install today, and two ways to make running servers less work."
       color="ember"
     >
       <p class="meta mt-6">{categories.join(' / ')}</p>
@@ -28,6 +28,7 @@ const categories = Array.from(new Set(allProjects.map((p) => p.data.category))).
       {sortedProjects.map((project) => (
         <ProjectCard
           title={project.data.title}
+          tagline={project.data.tagline}
           description={project.data.description}
           category={project.data.category}
           technologies={project.data.technologies}

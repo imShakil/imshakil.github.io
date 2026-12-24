@@ -8,12 +8,12 @@ const links = [
 ---
 
 <footer class="bg-white font-display text-ink mt-auto">
-  <div class="page-wrap py-7 flex flex-wrap justify-between gap-x-8 gap-y-2 text-[16px] leading-normal">
-    <nav aria-label="More pages" class="flex flex-wrap gap-x-5 gap-y-2">
+  <div class="page-wrap py-4 md:py-5 flex flex-wrap justify-between gap-x-8 text-[16px] leading-normal">
+    <nav aria-label="More pages" class="flex flex-wrap gap-x-5">
       {links.map((link) => (
-        <a href={link.href} class="underline hover:text-leaf-dark">{link.label}</a>
+        <a href={link.href} class="tap underline hover:text-leaf-dark">{link.label}</a>
       ))}
     </nav>
-    <a href="mailto:shakilops.dev@gmail.com" class="underline hover:text-leaf-dark">shakilops.dev@gmail.com</a>
+    <a href="mailto:shakilops.dev@gmail.com" class="tap underline hover:text-leaf-dark">shakilops.dev@gmail.com</a>
   </div>
 </footer>

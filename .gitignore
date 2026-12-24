@@ -45,3 +45,5 @@ assets/js/dist
 .vscode
 
 .DS_Store
+# Old Next.js site
+site/package-lock.json

@@ -16,6 +16,11 @@ const asks = [
     draft: 'Hi Mobarak, we still deploy by hand and it takes about ...',
   },
   {
+    ask: 'We’re giving AI agents access',
+    reply: 'That’s the problem I’m building Dwarix for. I’d give each agent its own identity, limit which tools it can use, and log every call.',
+    draft: 'Hi Mobarak, we’re building AI agents that need access to ...',
+  },
+  {
     ask: 'I have a job for you',
     reply: 'Great, tell me about the team and what you’re building. My CV and GitHub are just below if you’d like a look first.',
     draft: 'Hi Mobarak, we’re hiring for a ... role at ...',
@@ -27,7 +32,7 @@ const asks = [
   },
 ];
 
-const whatsappUrl = 'https://wa.me/8801560060877';
+const whatsappUrl = 'https://wa.me/imshakil.wa';
 const mailUrl = 'mailto:shakilops.dev@gmail.com';
 const first = asks[0];
 ---
@@ -36,7 +41,7 @@ const first = asks[0];
   <div class="flex-[1_1_420px] min-w-0">
     <h2 class="section-title">What’s on your mind?</h2>
     <p class="mt-5 max-w-[27em]">Pick the closest one. I’ll tell you what I’d do first, and it comes straight to me.</p>
-    <div class="mt-[26px] flex flex-col items-start gap-2.5">
+    <div class="mt-[26px] flex flex-wrap sm:flex-col items-start gap-2.5">
       {asks.map((item, index) => (
         <button
           type="button"
@@ -44,7 +49,7 @@ const first = asks[0];
           data-ask={item.ask}
           data-reply={item.reply}
           data-draft={item.draft}
-          class="min-h-11 px-[18px] py-[9px] rounded-full border-2 border-ink bg-white text-left font-semibold leading-[1.3] cursor-pointer aria-pressed:bg-ink aria-pressed:text-white"
+          class="min-h-11 px-4 sm:px-[18px] py-[9px] rounded-full border-2 border-ink bg-white text-left font-semibold leading-[1.3] cursor-pointer aria-pressed:bg-ink aria-pressed:text-white"
         >
           {item.ask}
         </button>
@@ -52,7 +57,7 @@ const first = asks[0];
     </div>
   </div>
 
-  <div class="flex-[1.1_1_440px] min-w-0 max-w-full bg-mint rounded-[28px] p-[clamp(20px,2vw,28px)]">
+  <div id="ask-card" class="flex-[1.1_1_440px] min-w-0 max-w-full bg-mint rounded-[28px] p-[clamp(20px,2vw,28px)]">
     <p id="ask-reply" aria-live="polite" class="min-h-[5.4em] text-[20px] leading-[1.35] font-medium">{first.reply}</p>
     <label for="hello" class="block mt-[22px] text-[15px] font-bold">Your message</label>
     <textarea
@@ -81,6 +86,7 @@ const first = asks[0];
 
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('button[data-ask]');
+  const card = document.getElementById('ask-card');
   const reply = document.getElementById('ask-reply');
   const message = document.querySelector<HTMLTextAreaElement>('#hello');
   const whatsapp = document.querySelector<HTMLAnchorElement>('#send-whatsapp');
@@ -100,6 +106,8 @@ const first = asks[0];
         reply.textContent = button.dataset.reply ?? '';
         message.value = button.dataset.draft ?? '';
         updateLinks();
+        // On phones the answer sits below the buttons, so bring it into view
+        if (reply.getBoundingClientRect().bottom > window.innerHeight) card?.scrollIntoView({ block: 'start' });
       });
     });
 

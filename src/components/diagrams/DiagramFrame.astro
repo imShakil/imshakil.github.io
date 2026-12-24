@@ -1,15 +1,17 @@
 ---
 interface Props {
   caption: string;
+  /** Just the drawing, for cards that already have a background and text */
+  compact?: boolean;
 }
 
-const { caption } = Astro.props;
+const { caption, compact = false } = Astro.props;
 ---
 
 <!-- The caption carries the meaning, so the drawing is hidden from screen readers -->
-<figure class="bg-mist rounded-[28px] p-5">
+<figure class:list={[!compact && 'bg-mist rounded-[28px] p-5']}>
   <svg viewBox="0 0 380 260" aria-hidden="true" class="w-full text-[15px] font-semibold">
     <slot />
   </svg>
-  <figcaption class="mt-2 px-1 text-[15px] leading-[1.4] text-ink-soft">{caption}</figcaption>
+  {!compact && <figcaption class="mt-2 px-1 text-[15px] leading-[1.4] text-ink-soft">{caption}</figcaption>}
 </figure>

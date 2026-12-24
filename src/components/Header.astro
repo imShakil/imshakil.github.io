@@ -7,21 +7,28 @@ const { currentPath = Astro.url.pathname } = Astro.props;
 
 const navItems = [
   { href: '/#story', label: 'My story' },
+  { href: '/projects/', label: 'Projects' },
   { href: '/#help', label: 'Work with me' },
   { href: '/writing/', label: 'Writing' },
   { href: '/#hire', label: 'CV' },
 ];
+
+// On wide screens these live in the footer
+const moreItems = [
+  { href: '/books/', label: 'Books & Series' },
+  { href: '/about/', label: 'About' },
+];
 ---
 
-<header class="bg-white font-display text-ink">
-  <div class="page-wrap py-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-1 leading-normal">
-    <div class="flex flex-wrap items-baseline gap-x-[18px] gap-y-0.5">
-      <a href="/" class="text-[18px] font-bold tracking-[-0.02em] hover:text-leaf-dark">Mobarak Hosen</a>
+<header class="bg-white font-display text-ink max-md:sticky max-md:top-0 max-md:z-40 max-md:border-b-2 max-md:border-mist">
+  <div class="page-wrap py-2.5 md:py-4 flex items-center justify-between gap-x-8 leading-normal">
+    <div class="md:flex md:items-baseline md:gap-x-[18px]">
+      <a href="/" class="block text-[18px] font-bold tracking-[-0.02em] hover:text-leaf-dark">Mobarak Hosen</a>
       <!-- The script swaps "Based" for the current time -->
-      <span class="font-dm-mono text-[14px] text-ink-muted"><span id="dhaka-clock">Based</span> in Dhaka</span>
+      <span class="block font-dm-mono text-[14px] text-ink-muted"><span id="dhaka-clock">Based</span> in Dhaka</span>
     </div>
 
-    <nav aria-label="Main" class="flex flex-wrap gap-x-5 text-[16px] font-medium">
+    <nav aria-label="Main" class="hidden md:flex gap-x-5 text-[16px] font-medium">
       {navItems.map((item) => (
         <a
           href={item.href}
@@ -32,6 +39,29 @@ const navItems = [
         </a>
       ))}
     </nav>
+
+    <!-- Phones: a native disclosure, so it opens without JavaScript -->
+    <details id="mobile-menu" class="group md:hidden">
+      <summary class="pill cursor-pointer list-none [&::-webkit-details-marker]:hidden group-open:bg-ink group-open:text-white">
+        <span class="group-open:hidden">Menu</span>
+        <span class="hidden group-open:inline">Close</span>
+      </summary>
+      <nav aria-label="Main" class="absolute inset-x-0 top-full bg-white border-b-2 border-ink max-h-[calc(100dvh-5rem)] overflow-y-auto">
+        <ul class="page-wrap py-3">
+          {[...navItems, ...moreItems].map((item) => (
+            <li class="border-b-2 border-mist last:border-0">
+              <a
+                href={item.href}
+                aria-current={currentPath.startsWith(item.href) ? 'page' : undefined}
+                class="block py-3 text-[20px] font-bold tracking-[-0.02em] aria-[current=page]:text-leaf-dark"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -48,5 +78,19 @@ const navItems = [
     };
     tick();
     setInterval(tick, 15000);
+  }
+
+  const menu = document.querySelector<HTMLDetailsElement>('#mobile-menu');
+  if (menu) {
+    document.addEventListener('click', (event) => {
+      const target = event.target as Element;
+      if (!menu.contains(target) || target.closest('#mobile-menu a')) menu.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
   }
 </script>

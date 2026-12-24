@@ -1,6 +1,8 @@
 ---
 interface Props {
   title: string;
+  /** Second line of the heading, such as a project tagline */
+  tagline?: string;
   description: string;
   /** Matches the branch colours in the home page timeline */
   color?: 'leaf' | 'ember' | 'cobalt';
@@ -12,22 +14,23 @@ interface Props {
   nested?: boolean;
 }
 
-const { title, description, color = 'leaf', label, breadcrumb = [], nested = false } = Astro.props;
+const { title, tagline, description, color = 'leaf', label, breadcrumb = [], nested = false } = Astro.props;
 
 const bars = { leaf: 'bg-leaf', ember: 'bg-ember', cobalt: 'bg-cobalt' };
 const isDetail = breadcrumb.length > 0;
 ---
 
 <header class:list={[!nested && 'page-wrap', 'pt-[clamp(20px,2.4vw,32px)] pb-[clamp(32px,3vw,40px)]']}>
-  <div class="flex items-center gap-3 font-semibold">
-    <span aria-hidden="true" class:list={['flex-none w-7 h-1.5 rounded-[3px]', bars[color]]}></span>
+  <div class="flex items-start gap-3 font-semibold">
+    <span aria-hidden="true" class:list={['flex-none w-7 h-1.5 mt-[0.58em] rounded-[3px]', bars[color]]}></span>
     {isDetail ? (
       <nav aria-label="Breadcrumb" class="flex flex-wrap gap-x-2">
         {breadcrumb.map((item, index) => (
-          <>
-            {index > 0 && <span aria-hidden="true">/</span>}
-            <a href={item.href} class="link">{item.label}</a>
-          </>
+          // Phones show only the closest parent
+          <span class:list={['flex gap-x-2', index < breadcrumb.length - 1 && 'max-sm:hidden']}>
+            {index > 0 && <span aria-hidden="true" class="max-sm:hidden">/</span>}
+            <a href={item.href} class="link relative after:absolute after:-inset-y-2.5 after:inset-x-0">{item.label}</a>
+          </span>
         ))}
       </nav>
     ) : (
@@ -44,6 +47,7 @@ const isDetail = breadcrumb.length > 0;
   >
     {title}
   </h1>
+  {tagline && <p class="mt-3 text-[clamp(22px,2.1vw,28px)] leading-[1.15] font-bold tracking-[-0.03em]">{tagline}</p>}
   <p class="mt-6 max-w-[34em] text-[clamp(18px,1.5vw,20px)] leading-[1.42]">{description}</p>
   <slot />
 </header>

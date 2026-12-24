@@ -9,7 +9,7 @@
 
 ## Phase 2: Content Collections & Schemas
 - [x] Configure `src/content/config.ts` for `projects`, `articles`, and `books` collections with Zod schemas
-- [x] Port verified projects: Dawrix, Clouds In Click, pacli, EpicBook App
+- [x] Port verified projects: Dwarix, Clouds In Click, sinduk (formerly pacli), EpicBook App
 - [x] Create initial technical articles with frontmatter metadata & access levels
 - [x] Create book collection entry (*The Practical Kubernetes Engineer*)
 

@@ -52,7 +52,7 @@ When receiving the `SAMLResponse` via HTTP POST, the application **must** perfor
 
 1. **Verify Digital Signature**: Validate that the assertion was signed using the IdP's public x509 certificate and an approved digest algorithm (e.g., SHA-256; reject SHA-1).
 2. **Check Audience Restriction**: Ensure `AudienceRestriction` matches your configured Entity ID exactly.
-3. **Validate Timestamps**: Verify `NotBefore` and `NotOnOrAfter` within a small clock-skew tolerance (typically $\pm 60$ seconds).
+3. **Validate Timestamps**: Verify `NotBefore` and `NotOnOrAfter` within a small clock-skew tolerance (typically ±60 seconds).
 4. **Prevent Replay Attacks**: Cache the assertion `ID` attribute until expiration to prevent replay attacks.
 5. **Enforce Recipient Matching**: Ensure the `Recipient` attribute strictly matches your Assertion Consumer Service (ACS) URL.
 

@@ -20,11 +20,24 @@ In this chapter, we will dissect the control plane and worker node components to
 
 At the core of Kubernetes is a single fundamental idea: **the control loop**.
 
-```
-[ Observed Current State ] ──▶ [ Compare with Desired State ] ──▶ [ Take Corrective Action ]
-          ▲                                                                 │
-          └─────────────────────────────────────────────────────────────────┘
-```
+<figure class="bg-mist rounded-[28px] p-5 my-7">
+  <svg viewBox="0 0 380 240" role="img" aria-label="The control loop: observe the current state, compare it with the desired state, take corrective action, then observe again" class="w-full max-w-[460px] mx-auto text-[15px] font-semibold">
+    <g fill="none" class="stroke-ink" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M152 50H222M213 42l10 8-10 8" />
+      <path d="M302 90V194H272M281 186l-10 8 10 8" />
+      <path d="M110 194H78V96M70 105l8-10 8 10" />
+    </g>
+    <rect x="6" y="12" width="144" height="76" rx="20" class="fill-white stroke-ink" stroke-width="2" />
+    <rect x="230" y="12" width="144" height="76" rx="20" class="fill-mint stroke-ink" stroke-width="2" />
+    <rect x="114" y="158" width="152" height="72" rx="20" class="fill-ember stroke-ink" stroke-width="2" />
+    <g class="fill-ink" text-anchor="middle">
+      <text x="78" y="46">Observe the<tspan x="78" dy="20">current state</tspan></text>
+      <text x="302" y="46">Compare with<tspan x="302" dy="20">desired state</tspan></text>
+      <text x="190" y="190">Take corrective<tspan x="190" dy="20">action</tspan></text>
+    </g>
+  </svg>
+  <figcaption class="mt-2 text-center text-[15px] text-ink-soft">The loop never stops: every action leads back to another look.</figcaption>
+</figure>
 
 A controller continuously asks:
 1. What is the desired state described in `etcd`?
@@ -53,7 +66,7 @@ When an API request arrives, it undergoes three sequential phases:
 
 `etcd` is a strongly consistent, distributed key-value store implementing the Raft consensus algorithm. It holds the complete cluster state.
 
-> **Operational Insight**: Because `etcd` requires a quorum ($N/2 + 1$) for write operations, always deploy odd numbers of control plane nodes ($3$ or $5$). Write latency in `etcd` directly impacts the responsiveness of the entire cluster.
+> **Operational Insight**: Because `etcd` requires a quorum (more than half the nodes) for write operations, always deploy odd numbers of control plane nodes (3 or 5). Write latency in `etcd` directly impacts the responsiveness of the entire cluster.
 
 ### 2.3 kube-scheduler: Workload Placement
 
@@ -91,7 +104,7 @@ kubectl create deployment web --image=nginx:alpine --replicas=3
 1. **kubectl** issues an HTTP POST to `kube-apiserver`.
 2. **kube-apiserver** authenticates the user, validates RBAC, applies admission plugins, and writes the `Deployment` record to `etcd`.
 3. The **Deployment Controller** detects the new deployment and creates a `ReplicaSet`.
-4. The **ReplicaSet Controller** notices the desired replica count ($3$) and creates 3 unbound Pod objects.
+4. The **ReplicaSet Controller** notices the desired replica count (3) and creates 3 unbound Pod objects.
 5. The **kube-scheduler** notices the 3 unscheduled Pods, runs filtering and scoring algorithms, and assigns each Pod to an appropriate node by patching `spec.nodeName`.
 6. The **kubelet** on each targeted node detects assigned Pods via its watch connection to `kube-apiserver`.
 7. The **kubelet** calls the container runtime (CRI) to pull the image and create the containers, and invokes the CNI plugin to configure networking and allocate an IP.

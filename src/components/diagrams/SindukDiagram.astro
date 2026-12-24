@@ -1,6 +1,10 @@
 ---
 import DiagramFrame from './DiagramFrame.astro';
 
+interface Props {
+  compact?: boolean;
+}
+
 const lock = { x: 190, y: 146 };
 const secrets = [
   { label: 'SSH key', x: 98, y: 70 },
@@ -9,7 +13,7 @@ const secrets = [
 ];
 ---
 
-<DiagramFrame caption="Your keys, tokens and passwords are encrypted and stay on your own machine.">
+<DiagramFrame caption="Your keys, tokens and passwords are encrypted on your own machine, before anything is shared." {...Astro.props}>
   <rect x="40" y="20" width="300" height="194" rx="22" class="fill-white stroke-ink" stroke-width="4" />
   <rect x="10" y="214" width="360" height="16" rx="8" class="fill-ink" />
 

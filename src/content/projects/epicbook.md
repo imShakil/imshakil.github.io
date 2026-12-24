@@ -1,5 +1,6 @@
 ---
-title: "EpicBook - Zero-Downtime Containerization & Reverse Proxy"
+title: "EpicBook"
+tagline: "App updates without downtime"
 description: "Production containerization and reverse proxy architecture using Docker Compose, Traefik, and automated Let's Encrypt TLS certificate provisioning."
 category: "DevOps"
 technologies: ["Docker", "Docker Compose", "Traefik", "Nginx", "Linux", "SSL/TLS"]

@@ -18,12 +18,14 @@ const branches = {
 // Newest first
 const entries: Entry[] = [
   { branch: 'job', when: 'April 2026, now', title: 'Joined Syftet as a DevOps engineer', text: 'I run deployment and operations for an app called Mindstaq.' },
+  { branch: 'project', when: 'July 2026', title: 'Built a chat app on MCP', href: 'https://github.com/imshakil/mcp-server-express-ollama', text: 'Talk to your to-do list, with the language model running locally.' },
+  { branch: 'writing', when: 'May 2026', title: 'Started 100 days of MLOps', href: 'https://github.com/imshakil/100-days-mlops-kodekloud', text: 'Daily solutions in public, from data versioning to experiment tracking.' },
   { branch: 'writing', when: 'February 2026', title: 'Explained OAuth, OpenID Connect and SAML', href: 'https://medium.com/@imshakil', text: 'How each one works, and when to use which.' },
   { branch: 'writing', when: 'January 2026', title: 'Published a full Keycloak production guide', href: 'https://medium.com/@imshakil', text: 'How to stop running your login system in dev mode.' },
   { branch: 'writing', when: 'October 2025', title: 'Wrote up 90 days of a 100-day DevOps challenge', href: 'https://medium.com/@imshakil', text: 'From Linux basics to production-ready, in public.' },
-  { branch: 'project', when: '2025', title: 'Built Dawrix', href: '/projects/dawrix/', text: 'A gateway that stops services and AI agents from leaking passwords.' },
+  { branch: 'project', when: '2025', title: 'Built Dwarix', href: '/projects/dwarix/', text: 'A gateway that decides what each AI agent is allowed to touch.' },
   { branch: 'project', when: '2025', title: 'Built Clouds In Click', href: '/projects/clouds-in-click/', text: 'A new cloud server in under 3 minutes. It used to take 2 hours.' },
-  { branch: 'project', when: '2025', title: 'Released pacli on PyPI', href: '/projects/pacli/', text: 'An open-source tool that keeps your secrets on your own machine.' },
+  { branch: 'project', when: '2025', title: 'Released sinduk on PyPI', href: '/projects/sinduk/', text: 'An open-source secrets manager, first released as pacli.' },
   { branch: 'job', when: 'October 2024', title: 'Moved into DevOps at FusionPulse Tech', text: 'Ran self-hosted GitLab, pipelines and web servers.' },
   { branch: 'job', when: 'September 2020', title: 'Started in support at Gluu', text: 'Helped companies and open-source users get single sign-on working.' },
   { branch: 'job', when: 'First commit', title: 'Studied ICT at Islamic University', text: 'Bachelor’s and master’s, in Kushtia, Bangladesh.' },
@@ -60,7 +62,7 @@ const rows = entries.map((entry, row) => ({
 <ol class="flex-[2_1_480px] min-w-0 max-w-full">
   {rows.map((row) => (
     <li class="commit flex gap-[clamp(8px,2vw,24px)]">
-      <div aria-hidden="true" class="relative flex-none w-[88px]">
+      <div aria-hidden="true" class="relative flex-none w-[60px] sm:w-[88px]">
         <svg
           viewBox="0 0 88 100"
           preserveAspectRatio="none"
@@ -74,16 +76,16 @@ const rows = entries.map((entry, row) => ({
         </svg>
         {row.flowDelay && (
           <span
-            class="animate-rise absolute left-[9px] top-0 size-2.5 -mt-[5px] rounded-full bg-white border-3 border-ink opacity-0"
+            class="animate-rise absolute left-[15.9%] top-0 size-2.5 -mt-[5px] -ml-[5px] rounded-full bg-white border-3 border-ink opacity-0"
             style={`animation-delay: ${row.flowDelay}`}
           />
         )}
         <span
           class:list={['commit-dot absolute top-1/2 size-6 -mt-3 -ml-3 rounded-full bg-mist border-6', row.dot]}
-          style={`left: ${row.x}px`}
+          style={`left: ${(row.x / 88) * 100}%`}
         />
         {row.isHead && (
-          <span class="animate-ring absolute left-3.5 top-1/2 size-6 -mt-3 -ml-3 rounded-full border-3 border-leaf opacity-0" />
+          <span class="animate-ring absolute left-[15.9%] top-1/2 size-6 -mt-3 -ml-3 rounded-full border-3 border-leaf opacity-0" />
         )}
       </div>
 

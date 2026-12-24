@@ -1,8 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import CloudsDiagram from '@/components/diagrams/CloudsDiagram.astro';
-import DawrixDiagram from '@/components/diagrams/DawrixDiagram.astro';
-import PacliDiagram from '@/components/diagrams/PacliDiagram.astro';
+import { diagrams } from '@/components/diagrams';
 import PageHeader from '@/components/PageHeader.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
@@ -21,11 +19,6 @@ interface Props {
 const { project } = Astro.props;
 const { Content } = await project.render();
 
-const diagrams: Record<string, typeof DawrixDiagram | undefined> = {
-  dawrix: DawrixDiagram,
-  'clouds-in-click': CloudsDiagram,
-  pacli: PacliDiagram,
-};
 const Diagram = diagrams[project.slug];
 
 const summary = [
@@ -36,7 +29,7 @@ const summary = [
 ---
 
 <BaseLayout
-  title={`${project.data.title} — Projects`}
+  title={`${project.data.title}: ${project.data.tagline}`}
   description={project.data.description}
 >
   <main>
@@ -45,24 +38,25 @@ const summary = [
         <PageHeader
           nested
           title={project.data.title}
+          tagline={project.data.tagline}
           description={project.data.description}
           color="ember"
           breadcrumb={[{ label: 'Projects', href: '/projects/' }]}
         >
           <p class="meta mt-6">{[project.data.category, project.data.status, project.data.year].filter(Boolean).join(', ')}</p>
           {(project.data.githubUrl || project.data.demoUrl) && (
-            <div class="mt-7 flex flex-wrap gap-3">
+            <div class="mt-7 actions">
               {project.data.githubUrl && (
                 <a href={project.data.githubUrl} target="_blank" rel="noopener noreferrer" class="pill pill-solid">Source code on GitHub</a>
               )}
               {project.data.demoUrl && (
-                <a href={project.data.demoUrl} target="_blank" rel="noopener noreferrer" class="pill hover:text-leaf-dark">Live release</a>
+                <a href={project.data.demoUrl} target="_blank" rel="noopener noreferrer" class:list={['pill', project.data.githubUrl ? 'hover:text-leaf-dark' : 'pill-solid']}>Visit the website</a>
               )}
             </div>
           )}
         </PageHeader>
         {Diagram && (
-          <div class="max-w-[400px] pb-[clamp(32px,3vw,40px)] lg:pt-[clamp(20px,2.4vw,32px)]">
+          <div class="max-w-[400px] mx-auto pb-[clamp(32px,3vw,40px)] lg:pt-[clamp(20px,2.4vw,32px)]">
             <Diagram />
           </div>
         )}
@@ -90,7 +84,7 @@ const summary = [
           <ul class="meta mt-3 flex flex-col gap-1.5">
             {project.data.technologies.map((tech) => <li>{tech}</li>)}
           </ul>
-          <a href="/projects/" class="link inline-block mt-8 font-semibold">Back to all projects</a>
+          <a href="/projects/" class="link tap mt-8 font-semibold">Back to all projects</a>
         </aside>
       </div>
     </article>

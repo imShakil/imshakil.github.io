@@ -49,6 +49,8 @@
     color: var(--color-ink);
     background-color: #ffffff;
     scroll-behavior: smooth;
+    /* Clears the sticky phone header */
+    scroll-padding-top: 88px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -68,6 +70,7 @@
   /* Accessibility focus states */
   a:focus-visible,
   button:focus-visible,
+  summary:focus-visible,
   input:focus-visible,
   textarea:focus-visible {
     outline: 3px solid var(--color-cobalt);
@@ -112,6 +115,25 @@
     padding: 9px 20px;
     font-weight: 600;
     text-align: center;
+  }
+
+  /* Button rows fill the width on phones */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (width < 40rem) {
+    .actions > .pill {
+      flex-grow: 1;
+    }
+  }
+
+  /* Standalone links get a finger-sized target */
+  .tap {
+    display: inline-block;
+    padding-block: 10px;
   }
 
   .pill-solid {
@@ -285,12 +307,17 @@
 
 .prose-editorial pre {
   margin: 1.5em 0;
-  padding: 56px 24px 24px;
+  padding: 24px;
   border-radius: 20px;
   overflow-x: auto;
   background-color: var(--color-ink) !important;
   font-size: 14px;
   line-height: 1.6;
+}
+
+/* Room for the copy button that ArticleLayout adds */
+.prose-editorial .has-copy pre {
+  padding-top: 56px;
 }
 
 /* Menlo and friends keep box-drawing diagrams aligned; DM Mono lacks those glyphs */
@@ -300,6 +327,11 @@
   padding: 0;
   font-size: inherit;
   color: #eef6f0;
+}
+
+/* The code theme's comment grey is too dim on ink */
+.prose-editorial pre span[style*="#768390" i] {
+  color: #a3b1a9 !important;
 }
 
 .prose-editorial img {

@@ -52,7 +52,7 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
           <p class="meta mt-1">By {book.data.author}, published {formattedDate}, {book.data.chapters.length} chapters</p>
         </PageHeader>
 
-        <aside class="mb-10 max-w-[320px] lg:mb-0 lg:pt-[clamp(20px,2.4vw,32px)] lg:col-start-2 lg:row-start-1 lg:row-span-2">
+        <aside class="mb-10 mx-auto max-w-[320px] max-lg:text-center lg:mb-0 lg:pt-[clamp(20px,2.4vw,32px)] lg:col-start-2 lg:row-start-1 lg:row-span-2">
           <div class="lg:sticky lg:top-8">
             <BookCover title={book.data.title} chapters={chapters.map((chapter) => chapter.isReadable)} />
             <p class="mt-5 font-semibold">{readable.length} of {chapters.length} chapters ready to read</p>
@@ -72,7 +72,7 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
           <div class="flex-[1_1_300px] min-w-0">
             <h2 class="section-title">Table of Contents &amp; Chapters</h2>
             <p class="mt-5">Sequential reading order</p>
-            <a href="/books/" class="link inline-block mt-6 font-semibold">Back to all books &amp; series</a>
+            <a href="/books/" class="link tap mt-6 font-semibold">Back to all books &amp; series</a>
           </div>
           <ol class="flex-[2_1_480px] min-w-0 max-w-full">
             {chapters.map((chapter) => {

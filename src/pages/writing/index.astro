@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Newsletter from '@/components/Newsletter.astro';
+import FollowCard from '@/components/FollowCard.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import ArticleCard from '@/components/ArticleCard.astro';
 import { getCollection } from 'astro:content';
@@ -19,9 +19,9 @@ const categories = Array.from(new Set(allArticles.map((a) => a.data.category))).
 >
   <main>
     <PageHeader
-      label="Publication"
-      title="Articles & Technical Writing"
-      description="Deep dives into production failure modes, cloud infrastructure automation, container networking, and enterprise identity protocols."
+      label="Things I wrote"
+      title="Writing"
+      description="What I learn about Kubernetes, containers and logins, written down so it’s easier for the next person."
       color="cobalt"
     >
       <p class="meta mt-6">{categories.join(' / ')}</p>
@@ -44,10 +44,7 @@ const categories = Array.from(new Set(allArticles.map((a) => a.data.category))).
         ))}
       </section>
 
-      <Newsletter
-        title="Receive New Articles by Email"
-        text="Join other engineers following this publication. New articles are published when thorough and tested; no low-effort filler."
-      />
+      <FollowCard title="Want the next one?" />
     </div>
   </main>
 </BaseLayout>

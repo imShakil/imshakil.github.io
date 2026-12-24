@@ -1,5 +1,6 @@
 ---
-title: "Clouds In Click - Multi-Cloud VM Provisioning"
+title: "Clouds In Click"
+tagline: "Cloud servers in under 3 minutes"
 description: "Automated multi-cloud VM provisioning platform with self-hosted Azure DevOps CI/CD agents, Cloudflare DNS orchestration, and cost-controlled resource scheduling."
 category: "Cloud Infrastructure"
 technologies: ["Terraform", "AWS", "GCP", "Azure DevOps", "Cloudflare DNS", "Linux", "IaC"]
@@ -7,7 +8,6 @@ banner: "/projects/cloudsinclick-banner.svg"
 problem: "Provisioning isolated development and build environments across multiple cloud providers was manual, took hours per request, and frequently caused budget overruns from forgotten idle VMs."
 approach: "Codified cloud infrastructure using modular Terraform, automated Azure DevOps self-hosted agent registration, and integrated scheduled lifecycle policies."
 outcomes: "Reduced environment provisioning time from 2 hours to under 3 minutes while cutting idle compute expenditure through automated teardowns."
-githubUrl: "https://github.com/imshakil/cloudsinclick"
 featured: true
 order: 2
 year: "2025"

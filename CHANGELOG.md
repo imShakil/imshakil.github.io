@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Astro 5 Architecture**: Configured static-first platform using Astro 5, TypeScript, and Tailwind CSS.
 - **Project Lighthouse-Inspired Editorial Aesthetic**: Implemented minimalist typography, warm off-white background, subtle borders, and generous whitespace.
 - **Astro Content Collections**:
-  - `projects`: Added verified entries for Dawrix, Clouds In Click, pacli, and EpicBook App.
+  - `projects`: Added verified entries for Dwarix, Clouds In Click, sinduk (formerly pacli), and EpicBook App.
   - `articles`: Published in-depth technical guides on Kubernetes architecture, container networking, and enterprise SAML 2.0 / OIDC federation.
   - `books`: Created the multi-chapter curriculum for *The Practical Kubernetes Engineer*.
 - **Core Editorial Pages & Layouts**:

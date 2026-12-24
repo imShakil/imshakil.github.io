@@ -7,7 +7,7 @@ const aiLinks = [
 const aiSkills = ['AI Agents', 'MCP', 'n8n', 'LLM tool calling', 'Ollama', 'DVC', 'MLflow'];
 
 const groups = [
-  { title: 'Logins and identity', skills: ['SAML', 'OAuth 2.0', 'OpenID Connect', 'Keycloak', 'Gluu', 'Okta', 'LDAP'] },
+  { title: 'Logins and identity', link: { label: 'Add SSO to your app', href: '/sso-integration/' }, skills: ['SAML', 'OAuth 2.0', 'OpenID Connect', 'Keycloak', 'Gluu', 'Okta', 'LDAP'] },
   { title: 'Cloud', skills: ['AWS', 'Azure', 'Google Cloud', 'Terraform', 'Ansible'] },
   { title: 'Containers and releases', skills: ['Docker', 'Kubernetes', 'ArgoCD', 'GitLab CI', 'GitHub Actions', 'Jenkins'] },
   { title: 'Systems', skills: ['Linux', 'Nginx', 'Python', 'Bash', 'Prometheus', 'Grafana'] },
@@ -35,7 +35,9 @@ const groups = [
         {groups.map((group) => (
           <div>
             <dt class="text-[20px] max-md:text-[18px] leading-[1.2] font-bold tracking-[-0.02em]">{group.title}</dt>
-            <dd class="mt-1.5 text-[16px] max-md:text-[15px] leading-[1.5] text-mint">{group.skills.join(', ')}</dd>
+            <dd class="mt-1.5 text-[16px] max-md:text-[15px] leading-[1.5] text-mint">{group.skills.join(', ')}
+              {group.link && <a href={group.link.href} class="link tap block w-fit text-white hover:text-mint font-semibold">{group.link.label}</a>}
+            </dd>
           </div>
         ))}
       </dl>

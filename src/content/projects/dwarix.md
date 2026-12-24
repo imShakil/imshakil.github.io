@@ -1,5 +1,6 @@
 ---
 title: "Dwarix"
+seoTitle: "Dwarix: MCP Access Control for AI Agents"
 tagline: "Identity and access for AI agents"
 description: "An MCP-native gateway that checks who each AI agent is, decides which tools it can call, and supplies credentials so the agent never holds them."
 category: "IAM & Security"

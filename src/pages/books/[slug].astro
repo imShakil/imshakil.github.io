@@ -35,8 +35,9 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
 ---
 
 <BaseLayout
-  title={`${book.data.title} — Technical Series`}
+  title={book.data.title}
   description={book.data.description}
+  breadcrumb={[{ label: 'Books & Series', href: '/books/' }, { label: book.data.title, href: `/books/${book.slug}/` }]}
 >
   <main>
     <article>

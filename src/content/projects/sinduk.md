@@ -1,7 +1,8 @@
 ---
 title: "sinduk"
+seoTitle: "sinduk: Open-Source Secrets Manager CLI for Teams"
 tagline: "Encrypted secrets for you and your team"
-description: "An open-source secrets manager that keeps passwords, API tokens and SSH logins encrypted on your own computer, and lets a team share them without trusting the server in between."
+description: "An open-source secrets manager for developers and teams. Passwords, API tokens and SSH logins are encrypted on your own computer before they’re shared."
 category: "Developer Tools"
 technologies: ["Python", "Cryptography", "CLI", "PyPI", "Docker", "GitHub Actions"]
 problem: "Credentials end up in shell histories, plain-text dotfiles and chat messages, and sharing them with a team usually means trusting someone else's server."

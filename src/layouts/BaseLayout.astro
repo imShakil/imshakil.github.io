@@ -1,6 +1,8 @@
 ---
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
+import portrait from '@/assets/me.jpeg';
+import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url';
 import '@/styles/global.css';
 
 interface Props {
@@ -9,19 +11,66 @@ interface Props {
   canonicalUrl?: string;
   ogType?: 'website' | 'article';
   publishedTime?: string;
+  /** Path from the home page to this page, for search results */
+  breadcrumb?: { label: string; href: string }[];
+  /** Extra schema.org items that describe this page */
+  schema?: Record<string, unknown>[];
+  /** Keep the page out of search results */
+  noindex?: boolean;
 }
 
 const {
-  title = 'Mobarak Hosen — Cloud, DevOps & Infrastructure Engineering',
-  description = 'Personal engineering portfolio and technical publication platform of Mobarak Hosen. Articles, architectural blueprints, and books on Cloud, Linux, and IAM.',
+  title = 'Mobarak Hosen | DevOps, SSO & AI Agent Security',
+  description = 'DevOps engineer in Dhaka, working remotely. I help teams with single sign-on, releases and cloud costs, and build access control for AI agents.',
   canonicalUrl = Astro.url.href,
   ogType = 'website',
   publishedTime,
+  breadcrumb = [],
+  schema = [],
+  noindex = false,
 } = Astro.props;
 
 const siteUrl = 'https://mhosen.com';
 const previewImage = `${siteUrl}/og.png`;
-const fullTitle = title.includes('Mobarak Hosen') ? title : `${title} — Mobarak Hosen`;
+// Search results cut titles at about 60 characters, so long ones go without the name
+const withName = `${title} | Mobarak Hosen`;
+const fullTitle = title.includes('Mobarak Hosen') || withName.length > 60 ? title : withName;
+
+const person = {
+  '@type': 'Person',
+  '@id': `${siteUrl}/#person`,
+  name: 'Mobarak Hosen',
+  url: `${siteUrl}/`,
+  image: new URL(portrait.src, siteUrl).href,
+  jobTitle: 'DevOps Engineer',
+  worksFor: { '@type': 'Organization', name: 'Syftet Limited' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Islamic University, Bangladesh' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
+  knowsAbout: ['Single sign-on', 'SAML', 'OpenID Connect', 'Keycloak', 'Model Context Protocol', 'AI agent security', 'Kubernetes', 'Terraform', 'DevOps'],
+  sameAs: [
+    'https://github.com/imshakil',
+    'https://linkedin.com/in/imshakil',
+    'https://medium.com/@imshakil',
+    'https://youtube.com/@ShakilOps',
+  ],
+};
+const website = {
+  '@type': 'WebSite',
+  '@id': `${siteUrl}/#website`,
+  name: 'Mobarak Hosen',
+  url: `${siteUrl}/`,
+  publisher: { '@id': person['@id'] },
+};
+const trail = breadcrumb.length > 0 && {
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ label: 'Home', href: '/' }, ...breadcrumb].map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.label,
+    item: new URL(item.href, siteUrl).href,
+  })),
+};
+const structuredData = { '@context': 'https://schema.org', '@graph': [person, website, trail, ...schema].filter(Boolean) };
 ---
 
 <!doctype html>
@@ -30,14 +79,9 @@ const fullTitle = title.includes('Mobarak Hosen') ? title : `${title} — Mobara
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={canonicalUrl} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
     <link rel="alternate" type="application/rss+xml" title="Mobarak Hosen RSS Feed" href="/rss.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=DM+Mono:wght@400;500&display=swap"
-    />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <meta name="generator" content={Astro.generator} />
 
     <title>{fullTitle}</title>
@@ -64,19 +108,7 @@ const fullTitle = title.includes('Mobarak Hosen') ? title : `${title} — Mobara
     <meta name="twitter:description" content={description} />
 
     <!-- Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Mobarak Hosen",
-      "url": siteUrl,
-      "jobTitle": "Cloud, DevOps & Infrastructure Engineer",
-      "sameAs": [
-        "https://github.com/imshakil",
-        "https://linkedin.com/in/imshakil",
-        "https://medium.com/@imshakil",
-        "https://youtube.com/@ShakilOps"
-      ]
-    })} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body class="bg-white font-display text-ink text-[17px] max-md:text-[16px] leading-normal flex flex-col min-h-screen">
     <Header />

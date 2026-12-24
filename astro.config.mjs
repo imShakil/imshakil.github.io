@@ -1,6 +1,17 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+
+// Tells search engines when each article last changed
+const articleDir = new URL('./src/content/articles/', import.meta.url);
+const lastmod = Object.fromEntries(
+  readdirSync(articleDir).map((file) => {
+    const text = readFileSync(new URL(file, articleDir), 'utf8');
+    const date = text.match(/^updatedDate: *(\S+)/m) ?? text.match(/^pubDate: *(\S+)/m);
+    return [`https://mhosen.com/writing/${file.replace(/\.md$/, '')}/`, date?.[1]];
+  }),
+);
 
 // https://astro.build/config
 export default defineConfig({
@@ -16,7 +27,7 @@ export default defineConfig({
     '/projects/logpulse---centralized-log-monitoring-tool': '/projects/',
     '/projects/agama-hello---oauth-20-authentication-module': '/projects/',
   },
-  integrations: [sitemap()],
+  integrations: [sitemap({ serialize: (item) => (lastmod[item.url] ? { ...item, lastmod: lastmod[item.url] } : item) })],
   vite: {
     plugins: [tailwindcss()],
   },

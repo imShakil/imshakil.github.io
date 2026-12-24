@@ -1,7 +1,9 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource/dm-mono/400.css";
 
 @theme {
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
   --font-dm-mono: "DM Mono", ui-monospace, monospace;
 
   --color-ink: #17211c;

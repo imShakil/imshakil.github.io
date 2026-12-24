@@ -1,0 +1,121 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+
+const title = 'SSO Integration for SaaS: SAML, OIDC & Keycloak';
+const description =
+  'A customer wants single sign-on? I connect SaaS apps to Okta, Microsoft Entra ID and Google Workspace with SAML, OpenID Connect and Keycloak. Usually 1 to 3 weeks.';
+
+const included = [
+  {
+    title: 'Your customer’s login, connected',
+    text: 'Their staff sign in to your app with Okta, Microsoft Entra ID (formerly Azure AD), Google Workspace or another provider that speaks SAML or OpenID Connect.',
+  },
+  {
+    title: 'Room for the next customer',
+    text: 'Where it makes sense, Keycloak sits in between. Your app talks to one system, and each new customer is a setting instead of a new project.',
+  },
+  {
+    title: 'The security checks that matter',
+    text: 'Signatures, audience, timestamps and replay protection are all tested, because a login that works isn’t always a login that’s safe.',
+  },
+];
+
+const steps = [
+  { title: 'We talk for 15 minutes', text: 'Free. You tell me what your customer asked for and how your app is built.' },
+  { title: 'I look at how people log in today', text: 'That decides the simplest route: SAML, OpenID Connect, or Keycloak in front of your app.' },
+  { title: 'I connect it and test it', text: 'First with a test account, then with your customer’s own login.' },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumb={[{ label: 'SSO integration', href: '/sso-integration/' }]}
+  schema={[{
+    '@type': 'Service',
+    name: 'SSO integration for SaaS apps',
+    serviceType: 'Single sign-on (SSO) integration',
+    description,
+    url: 'https://mhosen.com/sso-integration/',
+    provider: { '@id': 'https://mhosen.com/#person' },
+    areaServed: 'Worldwide',
+  }]}
+>
+  <main>
+    <PageHeader
+      label="Work with me"
+      title="Add single sign-on to your SaaS app"
+      description="A big customer wants SSO before they sign. I’ll connect your app to Okta, Microsoft Entra ID or Google Workspace, usually in 1 to 3 weeks."
+    >
+      <div class="mt-6 actions">
+        <a href="https://cal.com/mhops.dev/15min" class="pill pill-solid">Book 15 minutes, free</a>
+        <a href="/#help" class="pill hover:text-leaf-dark">Send a message</a>
+      </div>
+    </PageHeader>
+
+    <section class="bg-mist">
+      <div class="page-wrap py-[clamp(48px,4.7vw,64px)]">
+        <h2 class="section-title">What you get</h2>
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-8">
+          {included.map((item) => (
+            <div>
+              <h3 class="text-[20px] max-md:text-[18px] leading-[1.2] font-bold tracking-[-0.02em]">{item.title}</h3>
+              <p class="mt-2 text-[16px] max-md:text-[15px] leading-[1.42] text-ink-soft">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="page-wrap py-[clamp(48px,4.7vw,64px)] flex flex-wrap items-start gap-x-14 gap-y-8">
+      <h2 class="section-title flex-[1_1_300px] min-w-0">How it goes</h2>
+      <ol class="flex-[2_1_480px] min-w-0 flex flex-col gap-6">
+        {steps.map((step, index) => (
+          <li class="flex gap-[clamp(14px,2vw,28px)]">
+            <span aria-hidden="true" class="flex-none w-[1em] text-[34px] max-md:text-[28px] leading-none font-extrabold text-leaf">{index + 1}</span>
+            <div>
+              <h3 class="text-[20px] max-md:text-[18px] leading-[1.2] font-bold tracking-[-0.02em]">{step.title}</h3>
+              <p class="mt-1.5 text-[16px] max-md:text-[15px] leading-[1.42] text-ink-soft">{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="page-wrap pb-[clamp(48px,4.7vw,64px)] flex flex-wrap items-start gap-x-14 gap-y-8">
+      <h2 class="section-title flex-[1_1_300px] min-w-0">Common questions</h2>
+      <div class="prose-editorial flex-[2_1_480px] min-w-0">
+        <h3>Should we use SAML or OpenID Connect?</h3>
+        <p>
+          Large companies often ask for SAML, and newer products tend to prefer OpenID Connect. You may end up needing both. My <a href="/writing/enterprise-saml-sso-guide/">SAML and OIDC guide</a> compares them side by side.
+        </p>
+        <h3>Do we need Keycloak?</h3>
+        <p>
+          Not always. It earns its place when you expect several customers with different login systems, because your app then only has to understand one.
+        </p>
+        <h3>Why you?</h3>
+        <p>
+          I spent over four years in support at Gluu, an identity platform, working through SAML, OpenID Connect and LDAP problems with companies and open-source users. Now I work in DevOps, so I also know how to run it. There’s more <a href="/about/">about me here</a>.
+        </p>
+        <h3>What about AI agents?</h3>
+        <p>
+          They need logins and limits too. I’m building <a href="/projects/dwarix/">Dwarix, an access gateway for AI agents</a>, for exactly that.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-ember">
+      <div class="page-wrap py-[clamp(44px,4.2vw,56px)] flex flex-wrap items-end justify-between gap-x-14 gap-y-8">
+        <div class="flex-[1_1_480px] min-w-0">
+          <h2 class="section-title">Customer waiting?</h2>
+          <p class="mt-5 max-w-[31em] text-[18px] max-md:text-[16px] leading-[1.42]">Tell me what they asked for, and I’ll tell you what I’d do first.</p>
+        </div>
+        <div class="actions">
+          <a href="https://cal.com/mhops.dev/15min" class="pill pill-solid">Book 15 minutes, free</a>
+          <a href="mailto:shakilops.dev@gmail.com?subject=SSO%20integration" class="pill">Send an email</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

@@ -1,6 +1,7 @@
 ---
 title: "Demystifying Kubernetes Networking: Pod-to-Pod and Services"
-description: "How packet encapsulation, Linux network namespaces, veth pairs, and iptables rules enable seamless container communication across cluster nodes."
+seoTitle: "Kubernetes Networking Explained: Pod-to-Pod and Services"
+description: "How Kubernetes networking works: how pods reach each other across nodes, what veth pairs and CNI plugins do, and how Services route traffic with iptables."
 pubDate: 2026-03-05
 author: "Mobarak Hosen"
 category: "Kubernetes & Containers"

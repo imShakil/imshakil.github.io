@@ -1,6 +1,7 @@
 ---
 title: "Enterprise SAML 2.0 and OIDC Integration: A Practical Guide"
-description: "A comprehensive architectural breakdown of Security Assertion Markup Language (SAML 2.0) and OpenID Connect (OIDC) identity federation for B2B engineering teams."
+seoTitle: "SAML vs OIDC: A Practical SSO Integration Guide"
+description: "How to add enterprise SSO to a SaaS app: the SAML 2.0 login flow, the security checks you can’t skip, SAML vs OIDC, and when to use Keycloak as a broker."
 pubDate: 2026-03-10
 author: "Mobarak Hosen"
 category: "IAM & Identity Management"

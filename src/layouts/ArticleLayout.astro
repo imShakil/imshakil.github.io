@@ -5,6 +5,7 @@ import PageHeader from '@/components/PageHeader.astro';
 
 interface Props {
   title: string;
+  seoTitle?: string;
   description: string;
   pubDate: Date;
   updatedDate?: Date;
@@ -25,6 +26,7 @@ interface Props {
 
 const {
   title,
+  seoTitle = title,
   description,
   pubDate,
   updatedDate,
@@ -51,10 +53,23 @@ const breadcrumb = book
 ---
 
 <BaseLayout
-  title={title}
+  title={seoTitle}
   description={description}
   ogType="article"
   publishedTime={pubDate.toISOString()}
+  breadcrumb={[...breadcrumb, { label: title, href: Astro.url.pathname }]}
+  schema={[{
+    '@type': 'BlogPosting',
+    headline: title,
+    description,
+    datePublished: pubDate.toISOString(),
+    dateModified: (updatedDate ?? pubDate).toISOString(),
+    author: { '@id': 'https://mhosen.com/#person' },
+    publisher: { '@id': 'https://mhosen.com/#person' },
+    image: 'https://mhosen.com/og.png',
+    mainEntityOfPage: Astro.url.href,
+    keywords: tags.join(', '),
+  }]}
 >
   <main>
     <article>
@@ -105,6 +120,12 @@ const breadcrumb = book
                 </a>
               )}
             </nav>
+          )}
+
+          {category === 'IAM & Identity Management' && (
+            <p class="mt-12 p-6 rounded-[28px] bg-mist">
+              <span class="font-bold">Need this in your own app?</span> I do <a href="/sso-integration/" class="link">SSO integration for SaaS teams</a>, usually in 1 to 3 weeks.
+            </p>
           )}
 
           <div class="mt-12">

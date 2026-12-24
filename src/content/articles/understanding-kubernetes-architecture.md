@@ -1,6 +1,7 @@
 ---
 title: "Understanding Kubernetes Architecture and Control Plane Internals"
-description: "A deep dive into how kube-apiserver, etcd quorum mechanics, kube-scheduler, and the kubelet maintain desired state across distributed nodes."
+seoTitle: "Kubernetes Architecture: The Control Plane Explained"
+description: "What each part of the Kubernetes control plane does: kube-apiserver, etcd, the scheduler and kubelet, and what happens when you run kubectl create."
 pubDate: 2026-03-01
 author: "Mobarak Hosen"
 category: "Kubernetes & Containers"

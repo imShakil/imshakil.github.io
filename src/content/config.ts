@@ -5,6 +5,8 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     tagline: z.string(),
+    /** Title for search results, up to about 60 characters */
+    seoTitle: z.string().optional(),
     description: z.string(),
     category: z.enum([
       'Cloud Infrastructure',
@@ -34,6 +36,8 @@ const articles = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
+    /** Shorter title for search results, up to about 60 characters */
+    seoTitle: z.string().optional(),
     description: z.string(),
     pubDate: z.date(),
     updatedDate: z.date().optional(),

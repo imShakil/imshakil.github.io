@@ -1,7 +1,8 @@
 ---
 title: "Clouds In Click"
+seoTitle: "Clouds In Click: Multi-Cloud VMs with Terraform"
 tagline: "Cloud servers in under 3 minutes"
-description: "Automated multi-cloud VM provisioning platform with self-hosted Azure DevOps CI/CD agents, Cloudflare DNS orchestration, and cost-controlled resource scheduling."
+description: "Cloud servers on AWS and Google Cloud in under 3 minutes, built with Terraform, Azure DevOps agents and Cloudflare DNS, and removed when time is up."
 category: "Cloud Infrastructure"
 technologies: ["Terraform", "AWS", "GCP", "Azure DevOps", "Cloudflare DNS", "Linux", "IaC"]
 banner: "/projects/cloudsinclick-banner.svg"

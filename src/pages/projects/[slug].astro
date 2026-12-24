@@ -29,8 +29,19 @@ const summary = [
 ---
 
 <BaseLayout
-  title={`${project.data.title}: ${project.data.tagline}`}
+  title={project.data.seoTitle ?? `${project.data.title}: ${project.data.tagline}`}
   description={project.data.description}
+  breadcrumb={[{ label: 'Projects', href: '/projects/' }, { label: project.data.title, href: `/projects/${project.slug}/` }]}
+  schema={[{
+    '@type': project.data.githubUrl ? 'SoftwareSourceCode' : 'CreativeWork',
+    name: project.data.title,
+    description: project.data.description,
+    url: Astro.url.href,
+    author: { '@id': 'https://mhosen.com/#person' },
+    keywords: project.data.technologies.join(', '),
+    ...(project.data.githubUrl && { codeRepository: project.data.githubUrl }),
+    ...(project.data.demoUrl && { sameAs: project.data.demoUrl }),
+  }]}
 >
   <main>
     <article>

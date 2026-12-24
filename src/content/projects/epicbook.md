@@ -1,7 +1,8 @@
 ---
 title: "EpicBook"
+seoTitle: "EpicBook: Docker Compose and Traefik Deployment"
 tagline: "App updates without downtime"
-description: "Production containerization and reverse proxy architecture using Docker Compose, Traefik, and automated Let's Encrypt TLS certificate provisioning."
+description: "A Docker Compose and Traefik setup that updates an app without downtime and renews its Let’s Encrypt certificates automatically."
 category: "DevOps"
 technologies: ["Docker", "Docker Compose", "Traefik", "Nginx", "Linux", "SSL/TLS"]
 problem: "Applications running directly on VMs faced manual certificate renewals, difficult rollback procedures, and downtime during application updates."

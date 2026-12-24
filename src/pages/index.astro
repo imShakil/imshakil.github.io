@@ -16,15 +16,15 @@ const legend = [
 ---
 
 <BaseLayout>
-  <main class="bg-white font-display text-ink text-[17px] leading-normal overflow-x-clip">
+  <main class="bg-white font-display text-ink text-[17px] max-md:text-[16px] leading-normal overflow-x-clip">
     <!-- Hero -->
     <section class="page-wrap pt-7 md:pt-[clamp(12px,2vw,28px)] pb-[clamp(48px,4.7vw,64px)] flex flex-wrap items-center gap-x-14 gap-y-11">
       <div class="flex-[1_1_380px] min-w-0 max-w-[560px]">
-        <h1 aria-label="Hi, I’m Mobarak." class="text-[clamp(64px,10vw,112px)] leading-[0.92] font-extrabold tracking-[-0.05em] whitespace-nowrap">
+        <h1 aria-label="Hi, I’m Mobarak." class="text-[clamp(64px,10vw,112px)] max-md:text-[54px] leading-[0.92] font-extrabold tracking-[-0.05em] whitespace-nowrap">
           <span aria-hidden="true" class="block">Hi, I’m</span>
           <span aria-hidden="true" class="block text-leaf">{nameLetters.map((letter, index) => <span class="animate-ripple" style={`animation-delay: ${index / 10}s`}>{letter}</span>)}</span>
         </h1>
-        <p class="mt-6 max-w-[25em] text-[clamp(19px,1.6vw,21px)] leading-[1.42]">
+        <p class="mt-6 max-w-[25em] text-[clamp(19px,1.6vw,21px)] max-md:text-[17px] leading-[1.42]">
           I’m a DevOps engineer. By day I look after deployments at Syftet. The rest of the time I build security tools for developers and AI agents, write about what I learn, and help teams fix their logins, releases and cloud bills.
         </p>
         <div class="mt-6 actions">
@@ -74,7 +74,7 @@ const legend = [
       <div class="page-wrap py-[clamp(44px,4.2vw,56px)] flex flex-wrap items-end justify-between gap-x-14 gap-y-8">
         <div class="flex-[1_1_480px] min-w-0">
           <h2 class="section-title">Hiring? Here’s the short version.</h2>
-          <p class="mt-5 max-w-[31em] text-[18px] leading-[1.42]">
+          <p class="mt-5 max-w-[31em] text-[18px] max-md:text-[16px] leading-[1.42]">
             5+ years across DevOps and identity. Terraform, Kubernetes, Docker, GitLab CI, GitHub Actions, AWS, Azure, Keycloak and SAML. Now building access control for AI agents with MCP. Master’s in ICT. Used to working remotely.
           </p>
         </div>

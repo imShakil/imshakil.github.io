@@ -23,12 +23,12 @@ const moreItems = [
 <header class="bg-white font-display text-ink max-md:sticky max-md:top-0 max-md:z-40 max-md:border-b-2 max-md:border-mist">
   <div class="page-wrap py-2.5 md:py-4 flex items-center justify-between gap-x-8 leading-normal">
     <div class="md:flex md:items-baseline md:gap-x-[18px]">
-      <a href="/" class="block text-[18px] font-bold tracking-[-0.02em] hover:text-leaf-dark">Mobarak Hosen</a>
+      <a href="/" class="block text-[18px] max-md:text-[16px] font-bold tracking-[-0.02em] hover:text-leaf-dark">Mobarak Hosen</a>
       <!-- The script swaps "Based" for the current time -->
       <span class="block font-dm-mono text-[14px] text-ink-muted"><span id="dhaka-clock">Based</span> in Dhaka</span>
     </div>
 
-    <nav aria-label="Main" class="hidden md:flex gap-x-5 text-[16px] font-medium">
+    <nav aria-label="Main" class="hidden md:flex gap-x-5 text-[16px] max-md:text-[15px] font-medium">
       {navItems.map((item) => (
         <a
           href={item.href}
@@ -53,7 +53,7 @@ const moreItems = [
               <a
                 href={item.href}
                 aria-current={currentPath.startsWith(item.href) ? 'page' : undefined}
-                class="block py-3 text-[20px] font-bold tracking-[-0.02em] aria-[current=page]:text-leaf-dark"
+                class="block py-3 text-[20px] max-md:text-[18px] font-bold tracking-[-0.02em] aria-[current=page]:text-leaf-dark"
               >
                 {item.label}
               </a>

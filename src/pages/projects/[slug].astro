@@ -67,8 +67,8 @@ const summary = [
           <div class="page-wrap py-[clamp(32px,3vw,40px)] grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-8">
             {summary.map((item) => (
               <div>
-                <h2 class="text-[20px] leading-[1.2] font-bold tracking-[-0.02em]">{item.title}</h2>
-                <p class="mt-2 text-[16px] leading-[1.42] text-ink-soft">{item.text}</p>
+                <h2 class="text-[20px] max-md:text-[18px] leading-[1.2] font-bold tracking-[-0.02em]">{item.title}</h2>
+                <p class="mt-2 text-[16px] max-md:text-[15px] leading-[1.42] text-ink-soft">{item.text}</p>
               </div>
             ))}
           </div>
@@ -80,7 +80,7 @@ const summary = [
           <Content />
         </div>
         <aside class="flex-[1_1_240px] min-w-0">
-          <h2 class="text-[20px] leading-[1.2] font-bold tracking-[-0.02em]">Technologies &amp; Tools</h2>
+          <h2 class="text-[20px] max-md:text-[18px] leading-[1.2] font-bold tracking-[-0.02em]">Technologies &amp; Tools</h2>
           <ul class="meta mt-3 flex flex-col gap-1.5">
             {project.data.technologies.map((tech) => <li>{tech}</li>)}
           </ul>

@@ -79,14 +79,14 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
               const { isReadable } = chapter;
               return (
                 <li class="flex gap-[clamp(14px,2vw,28px)] py-2.5">
-                  <span aria-hidden="true" class:list={['flex-none w-[1.3em] text-[34px] leading-none font-extrabold tracking-[-0.04em]', isReadable ? 'text-cobalt' : 'text-ink-muted']}>
+                  <span aria-hidden="true" class:list={['flex-none w-[1.3em] text-[34px] max-md:text-[28px] leading-none font-extrabold tracking-[-0.04em]', isReadable ? 'text-cobalt' : 'text-ink-muted']}>
                     {chapter.number}
                   </span>
                   <div class="flex-1 min-w-0">
-                    <h3 class="text-[20px] leading-[1.2] font-bold tracking-[-0.02em]">
+                    <h3 class="text-[20px] max-md:text-[18px] leading-[1.2] font-bold tracking-[-0.02em]">
                       {isReadable ? <a href={`/writing/${chapter.slug}/`} class="link">{chapter.title}</a> : chapter.title}
                     </h3>
-                    {chapter.description && <p class="mt-[5px] text-[16px] leading-[1.42] text-ink-soft">{chapter.description}</p>}
+                    {chapter.description && <p class="mt-[5px] text-[16px] max-md:text-[15px] leading-[1.42] text-ink-soft">{chapter.description}</p>}
                     {(!isReadable || chapter.accessLevel !== 'public') && (
                       <p class="meta mt-1.5">
                         {[!isReadable && 'In preparation', chapter.accessLevel !== 'public' && `${chapter.accessLevel} access`].filter(Boolean).join(', ')}

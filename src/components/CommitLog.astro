@@ -91,10 +91,10 @@ const rows = entries.map((entry, row) => ({
 
       <div class="commit-text flex-1 min-w-0 py-2.5">
         <div class="font-dm-mono text-[14px] text-ink-muted">{row.when}</div>
-        <h3 class="mt-0.5 text-[20px] leading-[1.2] font-bold tracking-[-0.02em]">
+        <h3 class="mt-0.5 text-[20px] max-md:text-[18px] leading-[1.2] font-bold tracking-[-0.02em]">
           {row.href ? <a href={row.href} class="underline hover:text-leaf-dark">{row.title}</a> : row.title}
         </h3>
-        <p class="mt-[5px] text-[16px] leading-[1.42] text-ink-soft">{row.text}</p>
+        <p class="mt-[5px] text-[16px] max-md:text-[15px] leading-[1.42] text-ink-soft">{row.text}</p>
       </div>
     </li>
   ))}

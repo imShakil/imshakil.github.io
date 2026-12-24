@@ -58,7 +58,7 @@ const first = asks[0];
   </div>
 
   <div id="ask-card" class="flex-[1.1_1_440px] min-w-0 max-w-full bg-mint rounded-[28px] p-[clamp(20px,2vw,28px)]">
-    <p id="ask-reply" aria-live="polite" class="min-h-[5.4em] text-[20px] leading-[1.35] font-medium">{first.reply}</p>
+    <p id="ask-reply" aria-live="polite" class="min-h-[5.4em] text-[20px] max-md:text-[18px] leading-[1.35] font-medium">{first.reply}</p>
     <label for="hello" class="block mt-[22px] text-[15px] font-bold">Your message</label>
     <textarea
       id="hello"
@@ -78,7 +78,7 @@ const first = asks[0];
         Send by email
       </a>
     </div>
-    <p class="mt-4 text-[16px]">
+    <p class="mt-4 text-[16px] max-md:text-[15px]">
       Prefer to talk? <a href="https://cal.com/mhops.dev/15min" class="font-semibold underline hover:text-leaf-dark">Book 15 minutes with me</a>, free.
     </p>
   </div>

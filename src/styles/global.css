@@ -369,3 +369,12 @@
   }
 }
 
+/* Smaller type on phones; Tailwind's max-md: does the same in the markup */
+@media (width < 48rem) {
+  .section-title { font-size: 28px; }
+  .meta { font-size: 13px; }
+  .prose-editorial { font-size: 16px; }
+  .prose-editorial h2 { font-size: 22px; }
+  .prose-editorial h3 { font-size: 18px; }
+  .prose-editorial pre { font-size: 13px; }
+}

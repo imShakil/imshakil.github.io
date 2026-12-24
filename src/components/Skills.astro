@@ -22,7 +22,7 @@ const groups = [
     </div>
     <div class="flex-[2_1_480px] min-w-0 max-w-full">
       <div class="bg-mint text-ink rounded-[28px] p-[clamp(20px,2vw,28px)]">
-        <h3 class="text-[clamp(24px,2.1vw,28px)] leading-[1.05] font-extrabold tracking-[-0.03em]">AI agents and automation</h3>
+        <h3 class="text-[clamp(24px,2.1vw,28px)] max-md:text-[21px] leading-[1.05] font-extrabold tracking-[-0.03em]">AI agents and automation</h3>
         <p class="mt-3 max-w-[36em]">
           I’m building Dwarix, a gateway that gives every AI agent its own identity and a limited set of tools. I also connect language models to real apps through MCP, and automate routine work with n8n.
         </p>
@@ -34,8 +34,8 @@ const groups = [
       <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-7">
         {groups.map((group) => (
           <div>
-            <dt class="text-[20px] leading-[1.2] font-bold tracking-[-0.02em]">{group.title}</dt>
-            <dd class="mt-1.5 text-[16px] leading-[1.5] text-mint">{group.skills.join(', ')}</dd>
+            <dt class="text-[20px] max-md:text-[18px] leading-[1.2] font-bold tracking-[-0.02em]">{group.title}</dt>
+            <dd class="mt-1.5 text-[16px] max-md:text-[15px] leading-[1.5] text-mint">{group.skills.join(', ')}</dd>
           </div>
         ))}
       </dl>

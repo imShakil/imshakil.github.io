@@ -1,9 +1,11 @@
 ---
 import { Image } from 'astro:assets';
+import devops from '@/assets/devops.png';
 import portrait from '@/assets/me.jpeg';
 ---
 
-<!-- An arched window: shutters open on load and close as it scrolls away (see .shutter in global.css) -->
+<!-- An arched window with a DevOps loop painted across both shutters. Opening splits Dev from Ops;
+     scrolling away closes the shutters and joins them again (see .shutter in global.css) -->
 <div class="portrait-window relative aspect-4/5 bg-mint rounded-t-[220px] rounded-b-3xl overflow-clip">
   <!-- Multiply lets the mint show through the photo's white backdrop -->
   <Image
@@ -15,6 +17,11 @@ import portrait from '@/assets/me.jpeg';
     fetchpriority="high"
     class="size-full object-cover object-[66%_50%] mix-blend-multiply"
   />
-  <div aria-hidden="true" class="shutter shutter-left"></div>
-  <div aria-hidden="true" class="shutter shutter-right"></div>
+  {['shutter-left', 'shutter-right'].map((side) => (
+    <div aria-hidden="true" class:list={['shutter', side]}>
+      <div class="shutter-art">
+        <Image src={devops} alt="" widths={[360, 720]} sizes="320px" loading="eager" />
+      </div>
+    </div>
+  ))}
 </div>

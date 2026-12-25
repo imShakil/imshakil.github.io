@@ -15,6 +15,7 @@ const projects = defineCollection({
       'IAM & Security',
       'Automation',
       'Developer Tools',
+      'AI Engineering',
     ]),
     technologies: z.array(z.string()),
     image: z.string().optional(),

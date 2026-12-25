@@ -8,6 +8,7 @@ interface Props {
   category: string;
   technologies: string[];
   slug: string;
+  image?: string;
   banner?: string;
   githubUrl?: string;
   demoUrl?: string;
@@ -23,6 +24,7 @@ const {
   category,
   technologies,
   slug,
+  image,
   githubUrl,
   demoUrl,
   year,
@@ -34,6 +36,9 @@ const Diagram = diagrams[slug];
 
 <article class="flex flex-col bg-mist rounded-[28px] p-[clamp(20px,2vw,28px)]">
   {Diagram && <div class="w-full max-w-[320px] mx-auto mb-5"><Diagram compact /></div>}
+  {!Diagram && image && (
+    <img src={image} alt={`${title} logo`} width="64" height="64" class="w-16 h-16 rounded-2xl object-cover mb-5" loading="lazy" />
+  )}
   <p class="meta">{[category, status, year].filter(Boolean).join(', ')}</p>
   <h2 class="mt-2 text-[clamp(28px,2.4vw,32px)] max-md:text-[24px] leading-none font-extrabold tracking-[-0.04em]">
     <a href={`/projects/${slug}/`} class="link">{title}</a>

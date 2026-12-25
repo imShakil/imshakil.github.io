@@ -6,26 +6,28 @@ import { getCollection } from 'astro:content';
 
 const allProjects = await getCollection('projects');
 const sortedProjects = allProjects.sort((a, b) => a.data.order - b.data.order);
+const coreProjects = sortedProjects.filter((p) => p.data.category !== 'AI Engineering');
+const aiProjects = sortedProjects.filter((p) => p.data.category === 'AI Engineering');
 
 const categories = Array.from(new Set(allProjects.map((p) => p.data.category))).sort();
 ---
 
 <BaseLayout
   title="DevOps, AI Agent & Security Projects"
-  description="Projects by Mobarak Hosen: Dwarix, an access gateway for AI agents, sinduk, an open-source secrets manager, plus Terraform and Docker deployment work."
+  description="Projects by Mobarak Hosen: Dwarix, sinduk, Terraform and Docker infrastructure work, plus live apps built with AI engineering workflows."
 >
   <main>
     <PageHeader
       label="Things I built"
       title="Projects"
-      description="A gateway for AI agents, a secrets manager you can install today, and two ways to make running servers less work."
+      description="Infrastructure, security tools, and live apps built with AI."
       color="ember"
     >
       <p class="meta mt-6">{categories.join(' / ')}</p>
     </PageHeader>
 
-    <section aria-label="All projects" class="page-wrap pb-[clamp(48px,4.7vw,64px)] grid grid-cols-1 md:grid-cols-2 gap-6">
-      {sortedProjects.map((project) => (
+    <section aria-label="Core engineering projects" class="page-wrap pb-[clamp(48px,4.7vw,64px)] grid grid-cols-1 md:grid-cols-2 gap-6">
+      {coreProjects.map((project) => (
         <ProjectCard
           title={project.data.title}
           tagline={project.data.tagline}
@@ -33,6 +35,7 @@ const categories = Array.from(new Set(allProjects.map((p) => p.data.category))).
           category={project.data.category}
           technologies={project.data.technologies}
           slug={project.slug}
+          image={project.data.image}
           banner={project.data.banner}
           githubUrl={project.data.githubUrl}
           demoUrl={project.data.demoUrl}
@@ -42,5 +45,35 @@ const categories = Array.from(new Set(allProjects.map((p) => p.data.category))).
         />
       ))}
     </section>
+
+    {aiProjects.length > 0 && (
+      <section aria-label="Built with AI" class="page-wrap pb-[clamp(48px,4.7vw,64px)]">
+        <div class="mb-8">
+          <h2 class="section-title">Built with AI</h2>
+          <p class="mt-3 text-[18px] max-md:text-[16px] leading-[1.45] text-ink-soft">
+            Live web, mobile, and TV apps built with structured AI context and agent workflows.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {aiProjects.map((project) => (
+            <ProjectCard
+              title={project.data.title}
+              tagline={project.data.tagline}
+              description={project.data.description}
+              category={project.data.category}
+              technologies={project.data.technologies}
+              slug={project.slug}
+              image={project.data.image}
+              banner={project.data.banner}
+              githubUrl={project.data.githubUrl}
+              demoUrl={project.data.demoUrl}
+              year={project.data.year}
+              status={project.data.status}
+              featured={project.data.featured}
+            />
+          ))}
+        </div>
+      </section>
+    )}
   </main>
 </BaseLayout>

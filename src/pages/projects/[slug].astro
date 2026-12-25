@@ -20,6 +20,7 @@ const { project } = Astro.props;
 const { Content } = await project.render();
 
 const Diagram = diagrams[project.slug];
+const hasVisual = Boolean(Diagram || project.data.image);
 
 const summary = [
   { title: 'Problem', text: project.data.problem },
@@ -45,7 +46,7 @@ const summary = [
 >
   <main>
     <article>
-      <div class:list={['page-wrap', Diagram && 'lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-x-14']}>
+      <div class:list={['page-wrap', hasVisual && 'lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-x-14']}>
         <PageHeader
           nested
           title={project.data.title}
@@ -66,9 +67,13 @@ const summary = [
             </div>
           )}
         </PageHeader>
-        {Diagram && (
+        {Diagram ? (
           <div class="max-w-[400px] mx-auto pb-[clamp(32px,3vw,40px)] lg:pt-[clamp(20px,2.4vw,32px)]">
             <Diagram />
+          </div>
+        ) : project.data.image && (
+          <div class="pb-[clamp(32px,3vw,40px)] lg:pt-[clamp(20px,2.4vw,32px)] flex lg:justify-center">
+            <img src={project.data.image} alt={`${project.data.title} logo`} width="192" height="192" class="w-40 h-40 md:w-48 md:h-48 rounded-[32px] object-cover shadow-sm" />
           </div>
         )}
       </div>

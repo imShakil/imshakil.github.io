@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BookCover from '@/components/BookCover.astro';
 import PageHeader from '@/components/PageHeader.astro';
+import PageViews from '@/components/PageViews.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -50,7 +51,7 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
           breadcrumb={[{ label: 'Books & Series', href: '/books/' }]}
         >
           <p class="meta mt-6">{book.data.category}, {book.data.difficulty} level, {book.data.status}</p>
-          <p class="meta mt-1">By {book.data.author}, published {formattedDate}, {book.data.chapters.length} chapters</p>
+          <p class="meta mt-1">By {book.data.author}, published {formattedDate}, {book.data.chapters.length} chapters<PageViews prefix=", " /></p>
         </PageHeader>
 
         <aside class="mb-10 mx-auto max-w-[320px] max-lg:text-center lg:mb-0 lg:pt-[clamp(20px,2.4vw,32px)] lg:col-start-2 lg:row-start-1 lg:row-span-2">

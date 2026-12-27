@@ -1,0 +1,39 @@
+---
+interface Props {
+  prefix?: string;
+}
+
+const { prefix = '' } = Astro.props;
+---
+
+<span class="page-views hidden" data-prefix={prefix} aria-label="Page views"></span>
+
+<script>
+  const targets = document.querySelectorAll<HTMLElement>('.page-views');
+  if (targets.length > 0) {
+    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+    fetch(`https://hitscounter.dev/api/hit?url=${encodeURIComponent(canonicalUrl)}&label=&color=transparent`, {
+      cache: 'no-store',
+    })
+      .then((res) => res.text())
+      .then((svg) => {
+        const match = /<title>([^<]+)<\/title>/.exec(svg);
+        if (!match) return;
+        const parts = match[1].split('/');
+        const raw = (parts[1] ?? parts[0]).trim();
+        if (!raw) return;
+
+        const num = Number(raw);
+        const formatted = Number.isFinite(num) ? num.toLocaleString('en-US') : raw;
+        const label = raw === '1' ? '1 view' : `${formatted} views`;
+        targets.forEach((el) => {
+          const prefix = el.dataset.prefix ?? '';
+          el.textContent = `${prefix}${label}`;
+          el.classList.remove('hidden');
+        });
+      })
+      .catch(() => {
+        // Keep hidden when blocked or offline
+      });
+  }
+</script>

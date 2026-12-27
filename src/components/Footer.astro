@@ -1,4 +1,7 @@
 ---
+import PageViews from '@/components/PageViews.astro';
+
+const isHome = Astro.url.pathname === '/';
 const links = [
   { href: '/projects/', label: 'Projects' },
   { href: '/sso-integration/', label: 'SSO integration' },
@@ -15,6 +18,9 @@ const links = [
         <a href={link.href} class="tap underline hover:text-leaf-dark">{link.label}</a>
       ))}
     </nav>
-    <a href="mailto:shakilops.dev@gmail.com" class="tap underline hover:text-leaf-dark">shakilops.dev@gmail.com</a>
+    <div class="flex flex-wrap items-center gap-x-4">
+      {isHome && <span class="meta"><PageViews /></span>}
+      <a href="mailto:shakilops.dev@gmail.com" class="tap underline hover:text-leaf-dark">shakilops.dev@gmail.com</a>
+    </div>
   </div>
 </footer>

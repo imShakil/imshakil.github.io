@@ -1,0 +1,124 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import PageViews from '@/components/PageViews.astro';
+
+const title = 'Cloud & DevOps Consulting: CI/CD, Terraform & Kubernetes';
+const description =
+  'Releases feel fragile or your cloud bill keeps climbing? I automate deployments, codify AWS, Azure or GCP infrastructure with Terraform, and stabilize production. Usually 1 to 4 weeks.';
+
+const included = [
+  {
+    title: 'Automated releases you can trust',
+    text: 'I turn manual SSH or click-heavy deploys into repeatable GitHub Actions, GitLab CI or ArgoCD pipelines with zero-downtime rollouts and clean rollbacks.',
+  },
+  {
+    title: 'Infrastructure in code, not console memory',
+    text: 'I audit what is running on AWS, Azure or Google Cloud, shut down idle resources, and put the rest into modular Terraform so environments match.',
+  },
+  {
+    title: 'Monitoring before customers notice',
+    text: 'Reverse proxies, TLS, container health checks, and Prometheus or Grafana alerts so you know when a node or certificate needs attention first.',
+  },
+];
+
+const steps = [
+  { title: 'We talk for 15 minutes', text: 'Free. You walk me through how code reaches production today and where it hurts.' },
+  { title: 'I audit the release path and cloud account', text: 'I map what is running, flag quick cost wins, and lay out the smallest plan that fixes the bottleneck.' },
+  { title: 'I build it with your team', text: 'Pipelines, Terraform modules, and monitoring land directly in your repositories with docs your engineers own.' },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumb={[{ label: 'Cloud & DevOps', href: '/cloud-devops/' }]}
+  showFooterViews={false}
+  schema={[{
+    '@type': 'Service',
+    name: 'Cloud and DevOps consulting',
+    serviceType: 'Cloud infrastructure and CI/CD automation',
+    description,
+    url: 'https://mhosen.com/cloud-devops/',
+    provider: { '@id': 'https://mhosen.com/#person' },
+    areaServed: 'Worldwide',
+  }]}
+>
+  <main>
+    <PageHeader
+      label="Work with me"
+      title="Make releases boring and cloud bills predictable"
+      description="Manual deploys slow your team down and hand-clicked cloud servers cost too much. I automate pipelines and put your infrastructure into Terraform, usually in 1 to 4 weeks."
+    >
+      <div class="mt-6 actions">
+        <a href="https://cal.com/mhops.dev/15min" class="pill pill-solid">Book 15 minutes, free</a>
+        <a href="/#help" class="pill hover:text-leaf-dark">Send a message</a>
+      </div>
+      <p class="meta mt-5"><PageViews /></p>
+    </PageHeader>
+
+    <section class="bg-mist">
+      <div class="page-wrap py-[clamp(48px,4.7vw,64px)]">
+        <h2 class="section-title">What you get</h2>
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-8">
+          {included.map((item) => (
+            <div>
+              <h3 class="text-[20px] max-md:text-[18px] leading-[1.2] font-bold tracking-[-0.02em]">{item.title}</h3>
+              <p class="mt-2 text-[16px] max-md:text-[15px] leading-[1.42] text-ink-soft">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="page-wrap py-[clamp(48px,4.7vw,64px)] flex flex-wrap items-start gap-x-14 gap-y-8">
+      <h2 class="section-title flex-[1_1_300px] min-w-0">How it goes</h2>
+      <ol class="flex-[2_1_480px] min-w-0 flex flex-col gap-6">
+        {steps.map((step, index) => (
+          <li class="flex gap-[clamp(14px,2vw,28px)]">
+            <span aria-hidden="true" class="flex-none w-[1em] text-[34px] max-md:text-[28px] leading-none font-extrabold text-leaf">{index + 1}</span>
+            <div>
+              <h3 class="text-[20px] max-md:text-[18px] leading-[1.2] font-bold tracking-[-0.02em]">{step.title}</h3>
+              <p class="mt-1.5 text-[16px] max-md:text-[15px] leading-[1.42] text-ink-soft">{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="page-wrap pb-[clamp(48px,4.7vw,64px)] flex flex-wrap items-start gap-x-14 gap-y-8">
+      <h2 class="section-title flex-[1_1_300px] min-w-0">Common questions</h2>
+      <div class="prose-editorial flex-[2_1_480px] min-w-0">
+        <h3>Do we need Kubernetes?</h3>
+        <p>
+          Not always. Small teams often ship faster with Docker Compose and Traefik or managed containers. Kubernetes earns its keep when you run multiple services that need independent scaling and zero-downtime rollouts.
+        </p>
+        <h3>Can you cut our cloud bill without breaking production?</h3>
+        <p>
+          Yes. First I find idle compute, unattached disks, and oversized instances, then move active resources into Terraform step by step. For example, <a href="/projects/clouds-in-click/">Clouds In Click</a> cut multi-cloud VM provisioning from two hours to under three minutes with automatic teardown.
+        </p>
+        <h3>What does a typical release setup look like?</h3>
+        <p>
+          Everything runs from Git with predictable rollbacks. You can see that pattern in <a href="/projects/epicbook/">EpicBook</a>, a containerized stack behind Traefik with automated TLS and zero-downtime updates.
+        </p>
+        <h3>Why you?</h3>
+        <p>
+          I run production deployments at Syftet and previously managed self-hosted GitLab, CI pipelines, and Linux servers at FusionPulse Tech. There’s more <a href="/about/">about me here</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-ember">
+      <div class="page-wrap py-[clamp(44px,4.2vw,56px)] flex flex-wrap items-end justify-between gap-x-14 gap-y-8">
+        <div class="flex-[1_1_480px] min-w-0">
+          <h2 class="section-title">Releases taking too long?</h2>
+          <p class="mt-5 max-w-[31em] text-[18px] max-md:text-[16px] leading-[1.42]">Tell me where your deployments or cloud bill hurt, and I’ll tell you what I’d fix first.</p>
+        </div>
+        <div class="actions">
+          <a href="https://cal.com/mhops.dev/15min" class="pill pill-solid">Book 15 minutes, free</a>
+          <a href="mailto:shakilops.dev@gmail.com?subject=Cloud%20%26%20DevOps" class="pill">Send an email</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

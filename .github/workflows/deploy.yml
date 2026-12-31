@@ -36,6 +36,9 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Sync external writing links
+        run: node scripts/sync-writing.mjs || true
+
       - name: Build with Astro
         run: npm run build
 

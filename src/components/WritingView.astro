@@ -1,0 +1,111 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FollowCard from '@/components/FollowCard.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import type { CollectionEntry } from 'astro:content';
+import type { ExternalArticle } from '@/data/writing';
+
+interface Props {
+  articles: CollectionEntry<'articles'>[];
+  categories: string[];
+  currentPage: number;
+  totalPages: number;
+  externalArticles?: ExternalArticle[];
+}
+
+const {
+  articles,
+  categories,
+  currentPage,
+  totalPages,
+  externalArticles = [],
+} = Astro.props;
+
+const prevHref = currentPage > 1
+  ? currentPage === 2
+    ? '/writing/'
+    : `/writing/page/${currentPage - 1}/`
+  : undefined;
+
+const nextHref = currentPage < totalPages
+  ? `/writing/page/${currentPage + 1}/`
+  : undefined;
+
+const pageTitle = currentPage > 1
+  ? `Kubernetes, SSO & DevOps Articles — Page ${currentPage}`
+  : 'Kubernetes, SSO & DevOps Articles';
+---
+
+<BaseLayout
+  title={pageTitle}
+  description="Practical guides by Mobarak Hosen on Kubernetes architecture and networking, SAML and OpenID Connect single sign-on, and running it all in production."
+>
+  <main>
+    <PageHeader
+      label="Things I wrote"
+      title="Writing"
+      description="What I learn about Kubernetes, containers and logins, written down so it’s easier for the next person."
+      color="cobalt"
+    >
+      <p class="meta mt-6">{categories.join(' / ')}</p>
+    </PageHeader>
+
+    <div class="page-wrap pb-[clamp(48px,4.7vw,64px)]">
+      <section aria-label="All articles" class="mb-14 border-t-2 border-mist">
+        {articles.map((article) => (
+          <ArticleCard
+            title={article.data.title}
+            description={article.data.description}
+            pubDate={article.data.pubDate}
+            category={article.data.category}
+            slug={article.slug}
+            readingTime={article.data.readingTime}
+            accessLevel={article.data.accessLevel}
+            bookSlug={article.data.bookSlug}
+            chapterNumber={article.data.chapterNumber}
+          />
+        ))}
+      </section>
+
+      {totalPages > 1 && (
+        <nav aria-label="Articles pagination" class="mb-14 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            {prevHref && (
+              <a href={prevHref} class="pill hover:text-leaf-dark">Previous</a>
+            )}
+            {nextHref && (
+              <a href={nextHref} class="pill pill-solid">Next</a>
+            )}
+          </div>
+          <p class="meta">Page {currentPage} of {totalPages}</p>
+        </nav>
+      )}
+
+      {currentPage === 1 && externalArticles.length > 0 && (
+        <section aria-label="Published elsewhere" class="mb-14">
+          <div class="mb-6">
+            <h2 class="section-title">Also published elsewhere</h2>
+            <p class="mt-3 text-[18px] max-md:text-[16px] leading-[1.45] text-ink-soft">
+              Latest posts from <a href="https://medium.com/@imshakil" target="_blank" rel="noopener noreferrer" class="underline hover:text-leaf-dark">Medium</a>, <a href="https://dev.to/imshakil" target="_blank" rel="noopener noreferrer" class="underline hover:text-leaf-dark">dev.to</a>, and <a href="https://builder.aws.com/community/@imshakil" target="_blank" rel="noopener noreferrer" class="underline hover:text-leaf-dark">AWS Builder</a>.
+            </p>
+          </div>
+          <div class="border-t-2 border-mist">
+            {externalArticles.map((post) => (
+              <ArticleCard
+                title={post.title}
+                description={post.description}
+                pubDate={new Date(post.pubDate)}
+                externalUrl={post.url}
+                platform={post.platform}
+                tags={post.tags}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <FollowCard title="Want the next one?" />
+    </div>
+  </main>
+</BaseLayout>

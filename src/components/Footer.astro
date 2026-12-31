@@ -1,10 +1,14 @@
 ---
 import PageViews from '@/components/PageViews.astro';
 
-const isHome = Astro.url.pathname === '/';
+interface Props {
+  showViews?: boolean;
+}
+
+const { showViews = false } = Astro.props;
 const links = [
-  { href: '/projects/', label: 'Projects' },
   { href: '/sso-integration/', label: 'SSO integration' },
+  { href: '/cloud-devops/', label: 'Cloud & DevOps' },
   { href: '/books/', label: 'Books & Series' },
   { href: '/about/', label: 'About' },
   { href: '/rss.xml', label: 'RSS' },
@@ -19,7 +23,7 @@ const links = [
       ))}
     </nav>
     <div class="flex flex-wrap items-center gap-x-4">
-      {isHome && <span class="meta"><PageViews /></span>}
+      {showViews && <span class="meta"><PageViews /></span>}
       <a href="mailto:shakilops.dev@gmail.com" class="tap underline hover:text-leaf-dark">shakilops.dev@gmail.com</a>
     </div>
   </div>

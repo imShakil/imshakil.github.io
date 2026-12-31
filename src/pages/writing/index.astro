@@ -1,50 +1,22 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import FollowCard from '@/components/FollowCard.astro';
-import PageHeader from '@/components/PageHeader.astro';
-import ArticleCard from '@/components/ArticleCard.astro';
-import { getCollection } from 'astro:content';
+import WritingView from '@/components/WritingView.astro';
+import {
+  WRITING_PAGE_SIZE,
+  getLatestExternalArticles,
+  getPublishedArticles,
+} from '@/data/writing';
 
-const allArticles = await getCollection('articles', ({ data }) => !data.draft);
-const sortedArticles = allArticles.sort(
-  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
-);
-
-const categories = Array.from(new Set(allArticles.map((a) => a.data.category))).sort();
+const sortedArticles = await getPublishedArticles();
+const categories = Array.from(new Set(sortedArticles.map((a) => a.data.category))).sort();
+const totalPages = Math.max(1, Math.ceil(sortedArticles.length / WRITING_PAGE_SIZE));
+const pageArticles = sortedArticles.slice(0, WRITING_PAGE_SIZE);
+const { items: externalArticles } = getLatestExternalArticles();
 ---
 
-<BaseLayout
-  title="Kubernetes, SSO & DevOps Articles"
-  description="Practical guides by Mobarak Hosen on Kubernetes architecture and networking, SAML and OpenID Connect single sign-on, and running it all in production."
->
-  <main>
-    <PageHeader
-      label="Things I wrote"
-      title="Writing"
-      description="What I learn about Kubernetes, containers and logins, written down so it’s easier for the next person."
-      color="cobalt"
-    >
-      <p class="meta mt-6">{categories.join(' / ')}</p>
-    </PageHeader>
-
-    <div class="page-wrap pb-[clamp(48px,4.7vw,64px)]">
-      <section aria-label="All articles" class="mb-14 border-t-2 border-mist">
-        {sortedArticles.map((article) => (
-          <ArticleCard
-            title={article.data.title}
-            description={article.data.description}
-            pubDate={article.data.pubDate}
-            category={article.data.category}
-            slug={article.slug}
-            readingTime={article.data.readingTime}
-            accessLevel={article.data.accessLevel}
-            bookSlug={article.data.bookSlug}
-            chapterNumber={article.data.chapterNumber}
-          />
-        ))}
-      </section>
-
-      <FollowCard title="Want the next one?" />
-    </div>
-  </main>
-</BaseLayout>
+<WritingView
+  articles={pageArticles}
+  categories={categories}
+  currentPage={1}
+  totalPages={totalPages}
+  externalArticles={externalArticles}
+/>

@@ -1,0 +1,142 @@
+[
+  {
+    "title": "Understanding OAuth, OpenID Connect (OIDC), and SAML Protocol",
+    "description": "How Modern Authentication and Authorization Really Work, When to Use What, and Why It Matters?",
+    "url": "https://blog.stackademic.com/understanding-oauth-openid-connect-oidc-and-saml-protocol-750e7fabefd9",
+    "pubDate": "2026-02-04T22:53:10.000Z",
+    "platform": "Medium",
+    "tags": [
+      "identity",
+      "sso",
+      "openid-connect",
+      "oauth",
+      "saml2"
+    ]
+  },
+  {
+    "title": "The Ultimate Guide to Production-Ready Keycloak Deployment: Setup A Secured IAM Solution",
+    "description": "Stop using dev mode, deploy keycloak securely with PostgreSQL, Nginx, and Let’s Encrypt on docker container.",
+    "url": "https://medium.com/big0one/the-ultimate-guide-to-production-ready-keycloak-deployment-56043dd9485c",
+    "pubDate": "2026-01-09T13:11:01.000Z",
+    "platform": "Medium",
+    "tags": [
+      "docker",
+      "devops",
+      "nginx",
+      "deployment",
+      "keycloak"
+    ]
+  },
+  {
+    "title": "Docker for Absolute Beginners: A Simplest Guide to Containers in 2026",
+    "description": "A beginner-friendly guide to understanding images, containers, Dockerfiles, and real examples you can run instantly.",
+    "url": "https://blog.stackademic.com/docker-for-absolute-beginners-a-simplest-guide-to-containers-in-2026-76444dd6239c",
+    "pubDate": "2025-11-16T17:50:58.000Z",
+    "platform": "Medium",
+    "tags": [
+      "devops",
+      "docker-image",
+      "docker-compose",
+      "containers",
+      "docker"
+    ]
+  },
+  {
+    "title": "Mastering Azure DevOps Pipelines: 10 Best Practices Every Engineer Should Know",
+    "description": "Stop wasting hours debugging broken deployments. Learn the proven practices that turn chaotic pipelines into reliable, predictable systems.",
+    "url": "https://blog.stackademic.com/mastering-azure-devops-pipelines-10-best-practices-every-engineer-should-know-ddf3a898723d",
+    "pubDate": "2025-11-07T12:43:06.000Z",
+    "platform": "Medium",
+    "tags": [
+      "azure-devops-pipeline",
+      "continuous-integration",
+      "azure-devops",
+      "devops",
+      "continuous-delivery"
+    ]
+  },
+  {
+    "title": "I Deployed a Full-Stack App to AWS in 15 Minutes (And You Can Too! Beginner Guide)",
+    "description": "The Secret? This Terraform + Ansible Combo That Automates Everything (No Manual Steps Required)",
+    "url": "https://blog.stackademic.com/i-deployed-a-full-stack-app-to-aws-in-15-minutes-and-you-can-too-beginner-guide-5286e5a7d212",
+    "pubDate": "2025-10-28T12:47:23.000Z",
+    "platform": "Medium",
+    "tags": [
+      "ansible",
+      "terraform",
+      "devops",
+      "aws",
+      "cloud-computing"
+    ]
+  },
+  {
+    "title": "My 90 Days DevOps Journey Out of 100 Days Challenge: From Linux Basics to Production-Ready…",
+    "description": "How I mastered essential DevOps tools and practices through hands-on challenges",
+    "url": "https://imshakil.medium.com/my-90-days-devops-journey-out-of-100-days-challenge-from-linux-basics-to-production-ready-e79ed5f54560",
+    "pubDate": "2025-10-23T03:03:09.000Z",
+    "platform": "Medium",
+    "tags": [
+      "kodekloud",
+      "100daysofdevops",
+      "software-engineering",
+      "devops",
+      "cloud-computing"
+    ]
+  },
+  {
+    "title": "When the Cloud Crashes: Lessons from Today’s AWS Outage",
+    "description": "Including Medium, Platforms that rely on AWS-hosting everything from apps and streaming services to banking systems and enterprise tools…",
+    "url": "https://aws.plainenglish.io/when-the-cloud-crashes-lessons-from-todays-aws-outage-5f17f2dd9faf",
+    "pubDate": "2025-10-20T12:46:58.000Z",
+    "platform": "Medium",
+    "tags": [
+      "cloud",
+      "architecture",
+      "devops",
+      "cloud-computing",
+      "aws"
+    ]
+  },
+  {
+    "title": "From Chaos to Control: How I Stopped SSHing into Every Server with Ansible",
+    "description": "Automating the boring stuff before it burns your weekend",
+    "url": "https://blog.stackademic.com/from-chaos-to-control-how-i-stopped-sshing-into-every-server-with-ansible-70adfd43db8c",
+    "pubDate": "2025-10-18T03:49:54.000Z",
+    "platform": "Medium",
+    "tags": [
+      "terraform",
+      "automation",
+      "devops",
+      "ansible",
+      "configuration-management"
+    ]
+  },
+  {
+    "title": "AWS vs Azure Networking: A DevOps Engineer’s Deep Dive into the Cloud Backbone",
+    "description": "Understanding how networking shapes your cloud architecture; from VPCs to load balancers",
+    "url": "https://aws.plainenglish.io/aws-vs-azure-networking-a-devops-engineers-deep-dive-into-the-cloud-backbone-d3358ade9b79",
+    "pubDate": "2025-10-09T14:35:59.000Z",
+    "platform": "Medium",
+    "tags": [
+      "devops",
+      "networking",
+      "azure",
+      "aws",
+      "cloud-computing"
+    ]
+  },
+  {
+    "title": "3 Books Every DevOps Engineer Should Keep Beside Their Laptop",
+    "description": "Master the mindset, the reliability, and the tools behind modern DevOps…",
+    "url": "https://blog.stackademic.com/three-books-every-aspiring-devops-engineer-should-keep-beside-their-laptop-9f581c787c7a",
+    "pubDate": "2025-10-09T05:56:24.000Z",
+    "platform": "Medium",
+    "tags": [
+      "site-reliability-engineer",
+      "devops",
+      "sre",
+      "book-review",
+      "books"
+    ]
+  }
+]

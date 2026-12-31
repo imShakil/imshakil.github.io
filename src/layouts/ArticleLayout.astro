@@ -59,6 +59,7 @@ const breadcrumb = book
   ogType="article"
   publishedTime={pubDate.toISOString()}
   breadcrumb={[...breadcrumb, { label: title, href: Astro.url.pathname }]}
+  showFooterViews={false}
   schema={[{
     '@type': 'BlogPosting',
     headline: title,
@@ -126,6 +127,12 @@ const breadcrumb = book
           {category === 'IAM & Identity Management' && (
             <p class="mt-12 p-6 rounded-[28px] bg-mist">
               <span class="font-bold">Need this in your own app?</span> I do <a href="/sso-integration/" class="link">SSO integration for SaaS teams</a>, usually in 1 to 3 weeks.
+            </p>
+          )}
+
+          {['Cloud Computing', 'DevOps & Automation', 'Kubernetes & Containers', 'Platform Engineering', 'Infrastructure as Code'].includes(category) && (
+            <p class="mt-12 p-6 rounded-[28px] bg-mist">
+              <span class="font-bold">Need help with releases or cloud costs?</span> I help teams <a href="/cloud-devops/" class="link">automate CI/CD and tame AWS, Azure, or GCP with Terraform</a>, usually in 1 to 4 weeks.
             </p>
           )}
 

@@ -17,6 +17,8 @@ interface Props {
   schema?: Record<string, unknown>[];
   /** Keep the page out of search results */
   noindex?: boolean;
+  /** Show page views in the footer (disable when rendered in page header) */
+  showFooterViews?: boolean;
 }
 
 const {
@@ -28,6 +30,7 @@ const {
   breadcrumb = [],
   schema = [],
   noindex = false,
+  showFooterViews = !noindex,
 } = Astro.props;
 
 const siteUrl = 'https://mhosen.com';
@@ -51,6 +54,8 @@ const person = {
     'https://github.com/imshakil',
     'https://linkedin.com/in/imshakil',
     'https://medium.com/@imshakil',
+    'https://dev.to/imshakil',
+    'https://builder.aws.com/community/@imshakil',
     'https://youtube.com/@ShakilOps',
   ],
 };
@@ -115,7 +120,7 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [person, we
     <div class="flex-1">
       <slot />
     </div>
-    <Footer />
+    <Footer showViews={showFooterViews} />
   </body>
 </html>
 

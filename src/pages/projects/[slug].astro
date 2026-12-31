@@ -34,6 +34,7 @@ const summary = [
   title={project.data.seoTitle ?? `${project.data.title}: ${project.data.tagline}`}
   description={project.data.description}
   breadcrumb={[{ label: 'Projects', href: '/projects/' }, { label: project.data.title, href: `/projects/${project.slug}/` }]}
+  showFooterViews={false}
   schema={[{
     '@type': project.data.githubUrl ? 'SoftwareSourceCode' : 'CreativeWork',
     name: project.data.title,

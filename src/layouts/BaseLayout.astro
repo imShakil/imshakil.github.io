@@ -33,7 +33,7 @@ const {
   showFooterViews = !noindex,
 } = Astro.props;
 
-const siteUrl = 'https://mhosen.com';
+const siteUrl = 'https://imshakil.me';
 const previewImage = `${siteUrl}/og.png`;
 // Search results cut titles at about 60 characters, so long ones go without the name
 const withName = `${title} | Mobarak Hosen`;
@@ -43,6 +43,7 @@ const person = {
   '@type': 'Person',
   '@id': `${siteUrl}/#person`,
   name: 'Mobarak Hosen',
+  alternateName: 'Mobarak Hosen Shakil',
   url: `${siteUrl}/`,
   image: new URL(portrait.src, siteUrl).href,
   jobTitle: 'DevOps Engineer',

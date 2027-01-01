@@ -9,7 +9,7 @@ problem: "Credentials end up in shell histories, plain-text dotfiles and chat me
 approach: "Encrypt everything on the user's own computer. Shared vaults get their own key, wrapped for each member, and every change is signed so a server can't tamper unnoticed."
 outcomes: "Published on PyPI, with a command line tool, a local web UI, team vaults with roles, and a GitHub Action for CI."
 githubUrl: "https://github.com/imshakil/sinduk"
-demoUrl: "https://mhosen.com/sinduk/"
+demoUrl: "https://imshakil.me/sinduk/"
 featured: true
 order: 3
 year: "2025"

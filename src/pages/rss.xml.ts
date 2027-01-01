@@ -11,7 +11,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: 'Mobarak Hosen — Engineering Journal',
     description: 'Technical articles, architectural breakdowns, and engineering guides on Linux, Kubernetes, Terraform, and enterprise IAM.',
-    site: context.site ?? 'https://mhosen.com',
+    site: context.site ?? 'https://imshakil.me',
     items: sortedArticles.map((article) => ({
       title: article.data.title,
       pubDate: article.data.pubDate,

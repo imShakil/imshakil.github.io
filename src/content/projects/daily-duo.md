@@ -9,7 +9,6 @@ image: "/projects/daily-duo-logo.png"
 problem: "Building a multi-module mobile app with offline sync, real-time pairing, and localization takes months of boilerplate for one developer."
 approach: "I wrote a full design spec and implementation plan first, then steered coding agents module by module with Riverpod, GoRouter, and Supabase."
 outcomes: "Delivered a five-module iOS and Android app with English and Bangla support, offline Hive caching, and a live landing page at dailyduo.pages.dev."
-githubUrl: "https://github.com/imShakil/apps-made-with-ai"
 demoUrl: "https://dailyduo.pages.dev"
 featured: false
 order: 6
@@ -38,4 +37,3 @@ Daily Duo gives two connected partners a private space outside standard chat app
 ## Links
 
 - Landing Page: [dailyduo.pages.dev](https://dailyduo.pages.dev)
-- Source Repository: [github.com/imShakil/apps-made-with-ai](https://github.com/imShakil/apps-made-with-ai)

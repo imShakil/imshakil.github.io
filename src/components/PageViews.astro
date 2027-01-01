@@ -1,12 +1,26 @@
 ---
 interface Props {
   prefix?: string;
+  // Show an eye icon and the number, without the word "views"
+  icon?: boolean;
 }
 
-const { prefix = '' } = Astro.props;
+const { prefix = '', icon = false } = Astro.props;
 ---
 
-<span class="page-views hidden" data-prefix={prefix} aria-label="Page views"></span>
+{icon ? (
+  <span class="page-views hidden" title="Page views">
+    <span class="flex items-center gap-1.5">
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>
+      <span data-count></span><span class="sr-only">page views</span>
+    </span>
+  </span>
+) : (
+  <span class="page-views hidden" data-prefix={prefix} aria-label="Page views"></span>
+)}
 
 <script>
   const targets = document.querySelectorAll<HTMLElement>('.page-views');
@@ -27,8 +41,9 @@ const { prefix = '' } = Astro.props;
         const formatted = Number.isFinite(num) ? num.toLocaleString('en-US') : raw;
         const label = raw === '1' ? '1 view' : `${formatted} views`;
         targets.forEach((el) => {
-          const prefix = el.dataset.prefix ?? '';
-          el.textContent = `${prefix}${label}`;
+          const count = el.querySelector('[data-count]');
+          if (count) count.textContent = formatted;
+          else el.textContent = `${el.dataset.prefix ?? ''}${label}`;
           el.classList.remove('hidden');
         });
       })

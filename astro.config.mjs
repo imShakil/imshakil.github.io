@@ -9,13 +9,13 @@ const lastmod = Object.fromEntries(
   readdirSync(articleDir).map((file) => {
     const text = readFileSync(new URL(file, articleDir), 'utf8');
     const date = text.match(/^updatedDate: *(\S+)/m) ?? text.match(/^pubDate: *(\S+)/m);
-    return [`https://mhosen.com/writing/${file.replace(/\.md$/, '')}/`, date?.[1]];
+    return [`https://imshakil.me/writing/${file.replace(/\.md$/, '')}/`, date?.[1]];
   }),
 );
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://mhosen.com',
+  site: 'https://imshakil.me',
   // Addresses from the old Next.js site
   redirects: {
     '/activities': '/writing/',
@@ -26,6 +26,7 @@ export default defineConfig({
     '/projects/epicbook-app---zero-downtime-docker--traefik': '/projects/epicbook/',
     '/projects/logpulse---centralized-log-monitoring-tool': '/projects/',
     '/projects/agama-hello---oauth-20-authentication-module': '/projects/',
+    '/projects/dekhoprime': '/projects/',
   },
   integrations: [sitemap({ serialize: (item) => (lastmod[item.url] ? { ...item, lastmod: lastmod[item.url] } : item) })],
   vite: {

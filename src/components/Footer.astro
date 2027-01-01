@@ -10,7 +10,6 @@ const links = [
   { href: '/sso-integration/', label: 'SSO integration' },
   { href: '/cloud-devops/', label: 'Cloud & DevOps' },
   { href: '/books/', label: 'Books & Series' },
-  { href: '/about/', label: 'About' },
   { href: '/rss.xml', label: 'RSS' },
 ];
 ---
@@ -22,9 +21,9 @@ const links = [
         <a href={link.href} class="tap underline hover:text-leaf-dark">{link.label}</a>
       ))}
     </nav>
-    <div class="flex flex-wrap items-center gap-x-4">
-      {showViews && <span class="meta"><PageViews /></span>}
-      <a href="mailto:shakilops.dev@gmail.com" class="tap underline hover:text-leaf-dark">shakilops.dev@gmail.com</a>
+    <div class="meta flex flex-wrap items-center gap-x-5 max-lg:mt-2">
+      {showViews && <PageViews icon />}
+      <p>© {new Date().getFullYear()} Mobarak Hosen Shakil</p>
     </div>
   </div>
 </footer>

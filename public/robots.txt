@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mhosen.com/sitemap-index.xml
+Sitemap: https://imshakil.me/sitemap-index.xml
 

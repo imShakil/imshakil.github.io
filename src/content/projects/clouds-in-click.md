@@ -2,9 +2,9 @@
 title: "Clouds In Click"
 seoTitle: "Clouds In Click: Multi-Cloud VMs with Terraform"
 tagline: "Cloud servers in under 3 minutes"
-description: "Cloud servers on AWS and Google Cloud in under 3 minutes, built with Terraform, Azure DevOps agents and Cloudflare DNS, and removed when time is up."
+description: "Cloud servers on AWS and Google Cloud in under 3 minutes, started from GitHub Actions, built with Terraform, and ready as Azure DevOps runners. Removed when time is up."
 category: "Cloud Infrastructure"
-technologies: ["Terraform", "AWS", "GCP", "Azure DevOps", "Cloudflare DNS", "Linux", "IaC"]
+technologies: ["Terraform", "AWS", "GCP", "GitHub Actions", "Azure DevOps", "Cloudflare DNS", "Linux", "IaC"]
 banner: "/projects/cloudsinclick-banner.svg"
 problem: "Provisioning isolated development and build environments across multiple cloud providers was manual, took hours per request, and frequently caused budget overruns from forgotten idle VMs."
 approach: "Codified cloud infrastructure using modular Terraform, automated Azure DevOps self-hosted agent registration, and integrated scheduled lifecycle policies."
@@ -31,6 +31,7 @@ Engineering teams frequently require ephemeral or dedicated virtual machines wit
 ![Architecture Workflow](/projects/cloudsinclick/vm-provisioning-workflow.png)
 
 The workflow consists of:
+- **One-Click Trigger**: A GitHub Actions workflow takes the cloud provider, size, region and duration, then runs Terraform to create the EC2 or Compute Engine VM.
 - **Modular Terraform State**: Remote state stored in S3 with DynamoDB locking, isolating environments safely.
 - **Automated Runner Bootstrap**: User-data scripts automatically register the compute node as an active Azure DevOps runner upon boot.
 - **DNS Automation**: Automated Cloudflare provider binding creates an immediate, predictable DNS A-record pointing to the instance IP.

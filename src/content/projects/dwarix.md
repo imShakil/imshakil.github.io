@@ -9,7 +9,7 @@ banner: "/projects/dwarix-banner.svg"
 problem: "AI agents are often handed raw API keys and broad access to tools, with no reliable record of what they did."
 approach: "Put one gateway between agents and their tools. It verifies the agent, checks its policy, and injects the credential for that single call."
 outcomes: "Now in early access. Agents never see raw credentials, and every call, allowed or denied, is written to an audit log."
-demoUrl: "https://mhosen.com/dwarix"
+demoUrl: "https://imshakil.me/dwarix"
 featured: true
 order: 1
 year: "2025"
@@ -36,4 +36,4 @@ Giving an agent a tool usually means giving it a key. That creates:
 
 ## Status
 
-Dwarix is in early access. You can read more or join the waitlist on the [project site](https://mhosen.com/dwarix).
+Dwarix is in early access. You can read more or join the waitlist on the [project site](https://imshakil.me/dwarix).

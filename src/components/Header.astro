@@ -6,10 +6,10 @@ interface Props {
 const { currentPath = Astro.url.pathname } = Astro.props;
 
 const navItems = [
-  { href: '/#story', label: 'My story' },
   { href: '/projects/', label: 'Projects' },
-  { href: '/#help', label: 'Work with me' },
   { href: '/writing/', label: 'Writing' },
+  { href: '/about/', label: 'About' },
+  { href: '/#help', label: 'Work with me' },
   { href: '/#hire', label: 'CV' },
 ];
 
@@ -18,7 +18,6 @@ const moreItems = [
   { href: '/sso-integration/', label: 'SSO integration' },
   { href: '/cloud-devops/', label: 'Cloud & DevOps' },
   { href: '/books/', label: 'Books & Series' },
-  { href: '/about/', label: 'About' },
 ];
 ---
 

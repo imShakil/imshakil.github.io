@@ -26,7 +26,7 @@ const legend = [
           <span aria-hidden="true" class="block text-leaf">{nameLetters.map((letter, index) => <span class="animate-ripple" style={`animation-delay: ${index / 10}s`}>{letter}</span>)}</span>
         </h1>
         <p class="mt-6 max-w-[25em] text-[clamp(19px,1.6vw,21px)] max-md:text-[17px] leading-[1.42]">
-          I’m a DevOps engineer and IAM specialist. I run servers, cloud deployments and CI/CD pipelines, and connect apps to single sign-on with Keycloak, Okta or Gluu. I’m also building access control for AI agents.
+          I’m a DevOps engineer and IAM specialist. I run servers, cloud deployments and CI/CD pipelines, and connect apps to single sign-on with Keycloak, Okta or Gluu. I’m also building <a href="/projects/dwarix/" class="link">Dwarix</a>, a gateway that controls which tools AI agents can use.
         </p>
         <div class="mt-6 actions">
           <a href="#help" class="pill pill-solid">Say hello</a>
@@ -37,7 +37,7 @@ const legend = [
       <!-- Fills the space beside the text so the portrait sits in the middle of it -->
       <div class="flex-[1_1_240px] min-w-0">
         <div class="max-w-[270px] md:max-w-[360px] mx-auto">
-          <PortraitWindow />
+          <PortraitWindow sleeps />
         </div>
       </div>
     </section>

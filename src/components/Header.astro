@@ -25,8 +25,12 @@ const moreItems = [
   <div class="page-wrap py-2.5 md:py-4 flex items-center justify-between gap-x-8 leading-normal">
     <div class="md:flex md:items-baseline md:gap-x-[18px]">
       <a href="/" class="block text-[18px] max-md:text-[16px] font-bold tracking-[-0.02em] hover:text-leaf-dark">Mobarak Hosen</a>
-      <!-- The script swaps "Based" for the current time -->
-      <span class="block font-dm-mono text-[14px] text-ink-muted"><span id="dhaka-clock">Based</span> in Dhaka</span>
+      <!-- The script swaps "Based" for the current time and shows a dot when I'm reachable or a moon when I'm asleep -->
+      <span class="block font-dm-mono text-[14px] text-ink-muted"><span id="dhaka-clock">Based</span> in Dhaka<span id="dhaka-status" hidden class="ml-2">
+          <svg data-when="reachable" aria-hidden="true" viewBox="0 0 24 24" width="10" height="10" class="inline-block fill-leaf"><circle cx="12" cy="12" r="12" /></svg>
+          <svg data-when="asleep" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" class="inline-block -mt-0.5 fill-cobalt"><path d="M21 14.5A9.5 9.5 0 0 1 9.5 3a9.5 9.5 0 1 0 11.5 11.5z" /></svg>
+          <span class="sr-only"></span>
+        </span></span>
     </div>
 
     <nav aria-label="Main" class="hidden md:flex gap-x-5 text-[16px] max-md:text-[15px] font-medium">
@@ -67,15 +71,27 @@ const moreItems = [
 </header>
 
 <script>
+  import { isReachable } from '@/data/availability';
+
   const clock = document.getElementById('dhaka-clock');
-  if (clock) {
+  const status = document.getElementById('dhaka-status');
+  if (clock && status) {
     const format = new Intl.DateTimeFormat('en-US', {
       hour: 'numeric',
       minute: '2-digit',
       timeZone: 'Asia/Dhaka',
     });
     const tick = () => {
-      clock.textContent = format.format(new Date()).toLowerCase();
+      const now = new Date();
+      clock.textContent = format.format(now).toLowerCase();
+      const state = isReachable(now) ? 'reachable' : 'asleep';
+      status.querySelectorAll<SVGElement>('[data-when]').forEach((icon) => {
+        icon.style.display = icon.dataset.when === state ? '' : 'none';
+      });
+      const label = state === 'reachable' ? 'Reachable now' : 'Asleep until 7 am in Dhaka';
+      status.title = label;
+      status.querySelector('.sr-only')!.textContent = label;
+      status.hidden = false;
     };
     tick();
     setInterval(tick, 15000);

@@ -1,46 +1,63 @@
 ---
-const aiLinks = [
-  { label: 'Dwarix', href: '/projects/dwarix/' },
-  { label: 'MCP chat app', href: 'https://github.com/imshakil/mcp-server-express-ollama' },
+// What I'm strongest at, so these get the highlighted cards
+const main = [
+  {
+    title: 'Logins and identity',
+    text: 'I spent over four years at Gluu solving login problems for companies and open-source users. I connect apps to single sign-on and set up the identity server behind it.',
+    skills: ['SAML', 'OAuth 2.0', 'OpenID Connect', 'Keycloak', 'Okta', 'Gluu', 'LDAP'],
+    link: { label: 'Add SSO to your app', href: '/sso-integration/' },
+  },
+  {
+    title: 'Cloud and DevOps',
+    text: 'I run deployments at Syftet. I put servers into Terraform, apps into containers, and releases into pipelines.',
+    skills: ['AWS', 'Azure', 'Google Cloud', 'Terraform', 'Ansible', 'Docker', 'Kubernetes', 'ArgoCD', 'GitHub Actions', 'GitLab CI', 'Jenkins'],
+    link: { label: 'Fix your cloud and releases', href: '/cloud-devops/' },
+  },
 ];
 
-const aiSkills = ['AI Agents', 'MCP', 'n8n', 'LLM tool calling', 'Ollama', 'DVC', 'MLflow'];
-
-const groups = [
-  { title: 'Logins and identity', link: { label: 'Add SSO to your app', href: '/sso-integration/' }, skills: ['SAML', 'OAuth 2.0', 'OpenID Connect', 'Keycloak', 'Gluu', 'Okta', 'LDAP'] },
-  { title: 'Cloud', link: { label: 'Fix your cloud & releases', href: '/cloud-devops/' }, skills: ['AWS', 'Azure', 'Google Cloud', 'Terraform', 'Ansible'] },
-  { title: 'Containers and releases', skills: ['Docker', 'Kubernetes', 'ArgoCD', 'GitLab CI', 'GitHub Actions', 'Jenkins'] },
-  { title: 'Systems', skills: ['Linux', 'Nginx', 'Python', 'Bash', 'Prometheus', 'Grafana'] },
+const others = [
+  { title: 'Systems and monitoring', skills: ['Linux', 'Nginx', 'Python', 'Bash', 'Prometheus', 'Grafana'], links: [] },
+  {
+    title: 'AI agents, more recently',
+    skills: ['MCP', 'n8n', 'Ollama'],
+    links: [
+      { label: 'Dwarix', href: '/projects/dwarix/' },
+      { label: 'MCP chat app', href: 'https://github.com/imshakil/mcp-server-express-ollama' },
+    ],
+  },
 ];
 ---
 
 <section id="skills" class="bg-ink text-white">
-  <div class="page-wrap py-[clamp(48px,4.7vw,64px)] flex flex-wrap items-start gap-x-14 gap-y-9">
-    <div class="flex-[1_1_300px] min-w-0">
-      <h2 class="section-title">What I work with</h2>
-      <p class="mt-5 max-w-[24em]">Logins and servers for years. Lately, the same problems for AI agents: who are they, and what are they allowed to touch?</p>
+  <div class="page-wrap py-[clamp(48px,4.7vw,64px)]">
+    <h2 class="section-title">What I work with</h2>
+    <p class="mt-5 max-w-[36em]">Mostly logins, cloud servers and releases. Lately I’ve been working on the same access problems for AI agents.</p>
+
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+      {main.map((group) => (
+        <div class="flex flex-col bg-mint text-ink rounded-[28px] p-[clamp(20px,2vw,28px)]">
+          <h3 class="text-[clamp(24px,2.1vw,28px)] max-md:text-[21px] leading-[1.05] font-extrabold tracking-[-0.03em]">{group.title}</h3>
+          <p class="mt-3">{group.text}</p>
+          <p class="mt-3 mb-2 font-semibold">{group.skills.join(', ')}</p>
+          <a href={group.link.href} class="link tap w-fit mt-auto -mb-2 font-semibold">{group.link.label}</a>
+        </div>
+      ))}
     </div>
-    <div class="flex-[2_1_480px] min-w-0 max-w-full">
-      <div class="bg-mint text-ink rounded-[28px] p-[clamp(20px,2vw,28px)]">
-        <h3 class="text-[clamp(24px,2.1vw,28px)] max-md:text-[21px] leading-[1.05] font-extrabold tracking-[-0.03em]">AI agents and automation</h3>
-        <p class="mt-3 max-w-[36em]">
-          I’m building Dwarix, a gateway that gives every AI agent its own identity and a limited set of tools. I also connect language models to real apps through MCP, and automate routine work with n8n.
-        </p>
-        <p class="mt-3 font-semibold">{aiSkills.join(', ')}</p>
-        <ul class="mt-2 -mb-2 flex flex-wrap gap-x-5">
-          {aiLinks.map((link) => <li><a href={link.href} class="link tap">{link.label}</a></li>)}
-        </ul>
-      </div>
-      <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-7">
-        {groups.map((group) => (
-          <div>
-            <dt class="text-[20px] max-md:text-[18px] leading-[1.2] font-bold tracking-[-0.02em]">{group.title}</dt>
-            <dd class="mt-1.5 text-[16px] max-md:text-[15px] leading-[1.5] text-mint">{group.skills.join(', ')}
-              {group.link && <a href={group.link.href} class="link tap block w-fit text-white hover:text-mint font-semibold">{group.link.label}</a>}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </div>
+
+    <dl class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-7">
+      {others.map((group) => (
+        <div class="md:px-[clamp(20px,2vw,28px)]">
+          <dt class="text-[20px] max-md:text-[18px] leading-[1.2] font-bold tracking-[-0.02em]">{group.title}</dt>
+          <dd class="mt-1.5 text-[16px] max-md:text-[15px] leading-[1.5] text-mint">
+            {group.skills.join(', ')}
+            {group.links.length > 0 && (
+              <span class="flex flex-wrap gap-x-5">
+                {group.links.map((link) => <a href={link.href} class="link tap text-white hover:text-mint font-semibold">{link.label}</a>)}
+              </span>
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
   </div>
 </section>

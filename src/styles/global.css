@@ -284,6 +284,52 @@
   }
 }
 
+/* At night the shutters stay closed until someone knocks */
+.knock {
+  display: none;
+}
+
+.is-asleep .knock {
+  display: block;
+}
+
+.is-asleep .shutter {
+  animation: none;
+  transform: none;
+}
+
+/* No pause before opening after a knock */
+.is-awake .shutter {
+  animation-delay: 0s;
+}
+
+/* Sits exactly over the painted loop; see .shutter-art img */
+.knock-loop {
+  position: absolute;
+  top: 62%;
+  left: 50%;
+  width: 87%;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+
+.knock-light {
+  fill: #ffffff;
+  filter: drop-shadow(0 0 14px #ffffff);
+  animation: knock-light 9s linear infinite;
+}
+
+@keyframes knock-light {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knock-light {
+    display: none;
+  }
+}
+
 /* Long-form text for articles, projects and books */
 .prose-editorial {
   color: var(--color-ink);

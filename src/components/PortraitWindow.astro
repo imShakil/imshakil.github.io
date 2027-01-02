@@ -2,6 +2,17 @@
 import { Image } from 'astro:assets';
 import devops from '@/assets/devops.png';
 import portrait from '@/assets/me.jpeg';
+import { DHAKA_OFFSET, SLEEP_END, SLEEP_START } from '@/data/availability';
+
+interface Props {
+  /** Keep the window shut while I'm asleep in Dhaka, until someone knocks */
+  sleeps?: boolean;
+}
+
+const { sleeps = false } = Astro.props;
+
+// Follows the middle of the painted loop, on a 1000 by 515 grid
+const loop = 'M500 262L410 160C370 112 320 85 258 85A188 177 0 0 0 258 438C320 438 370 412 410 364L590 160C630 112 682 85 745 85A185 177 0 0 1 745 438C682 438 630 412 590 364Z';
 ---
 
 <!-- An arched window with a DevOps loop painted across both shutters. Opening splits Dev from Ops;
@@ -24,4 +35,38 @@ import portrait from '@/assets/me.jpeg';
       </div>
     </div>
   ))}
+  {sleeps && (
+    <button type="button" class="knock absolute inset-0 size-full cursor-pointer">
+      <svg aria-hidden="true" viewBox="0 0 1000 515" class="knock-loop">
+        <circle r="17" class="knock-light" style={`offset-path: path('${loop}')`} />
+      </svg>
+      <span class="absolute inset-x-0 top-[17%] mx-auto w-fit max-w-[78%] px-4 py-2.5 rounded-[18px] bg-ink text-white text-[16px] max-md:text-[15px] leading-[1.3] font-semibold">
+        <span class="block">Asleep until 7 am.</span>
+        <span class="block">The pipeline isn’t.</span>
+        <span class="block mt-1 text-mint underline">Knock to open</span>
+      </span>
+    </button>
+  )}
 </div>
+
+{sleeps && (
+  // Inline, so the window is shut before it's first drawn. Without JavaScript it opens as usual.
+  <script is:inline define:vars={{ DHAKA_OFFSET, SLEEP_START, SLEEP_END }}>
+    (() => {
+      const portrait = document.querySelector('.portrait-window');
+      const now = new Date();
+      const hour = (now.getUTCHours() + DHAKA_OFFSET) % 24;
+      if (!portrait || hour < SLEEP_START || hour >= SLEEP_END) return;
+
+      const open = () => {
+        portrait.classList.remove('is-asleep');
+        portrait.classList.add('is-awake');
+      };
+      portrait.classList.add('is-asleep');
+      portrait.querySelector('.knock').addEventListener('click', open);
+
+      const minutesLeft = (SLEEP_END - hour) * 60 - now.getUTCMinutes();
+      setTimeout(open, minutesLeft * 60000);
+    })();
+  </script>
+)}

@@ -1,14 +1,16 @@
 ---
+import ContactIcon from '@/components/ContactIcon.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import PortraitWindow from '@/components/PortraitWindow.astro';
+import SocialPill from '@/components/SocialPill.astro';
 
 const verifiedExperiences = [
   {
     title: "DevOps Engineer",
     company: "Syftet Limited",
     location: "Dhaka, Bangladesh",
-    period: "April 2026 — Present",
+    period: "April 2026 – Present",
     points: [
       "Dockerized applications so they run the same way in every environment.",
       "Moved code from personal repositories into a GitHub organization, and set up deployments through GitHub Actions workflows.",
@@ -19,22 +21,22 @@ const verifiedExperiences = [
     title: "System Admin",
     company: "FusionPulse Tech",
     location: "Remote / Dhaka, Bangladesh",
-    period: "October 2024 — July 2025",
+    period: "October 2024 – July 2025",
     points: [
-      "Deployed and managed self-hosted GitLab instances and engineered CI/CD pipelines for automated application build and release.",
-      "Maintained Linux infrastructure, DNS configuration, and automated SSL/TLS certificate lifecycles via Nginx and reverse proxies.",
-      "Hardened server environments through regular vulnerability patching and access control policy management.",
+      "Set up and ran self-hosted GitLab, with pipelines that built and released applications automatically.",
+      "Looked after Linux servers, DNS and Nginx, and automated TLS certificate renewal.",
+      "Patched servers regularly and managed who had access to them.",
     ],
   },
   {
     title: "Technical Support Engineer",
     company: "Gluu Federation",
     location: "Remote, USA",
-    period: "September 2020 — February 2025",
+    period: "September 2020 – February 2025",
     points: [
-      "Delivered technical support for enterprise clients and community administrators deploying the Gluu Server for IAM and SSO.",
-      "Diagnosed complex authentication, authorization, SAML 2.0 metadata, and LDAP directory integration issues.",
-      "Tested OpenID Connect APIs, authentication interceptor scripts, and contributed to third-party integration guides.",
+      "Handled support for companies and community users running Gluu Server for IAM and SSO.",
+      "Debugged login, SAML metadata and LDAP directory problems.",
+      "Tested OpenID Connect APIs and authentication scripts, and helped write guides for connecting other products.",
     ],
   },
 ];
@@ -95,8 +97,9 @@ const skillCategories = [
       >
         <div class="mt-6 actions">
           <a href="/resume/Resume_of_Mobarak_Hosen.pdf" download class="pill pill-solid max-sm:w-full">Download my CV</a>
-          <a href="https://github.com/imshakil" target="_blank" rel="noopener noreferrer" class="pill hover:text-leaf-dark">GitHub</a>
-          <a href="https://linkedin.com/in/imshakil" target="_blank" rel="noopener noreferrer" class="pill hover:text-leaf-dark">LinkedIn</a>
+          <SocialPill network="github" class="hover:text-leaf-dark" />
+          <SocialPill network="linkedin" class="hover:text-leaf-dark" />
+          <SocialPill network="upwork" class="hover:text-leaf-dark" />
         </div>
       </PageHeader>
       <div class="w-full max-w-[240px] lg:max-w-none mx-auto pb-[clamp(32px,3vw,40px)] lg:pt-[clamp(20px,2.4vw,32px)]">
@@ -109,7 +112,7 @@ const skillCategories = [
       <h2 class="section-title flex-[1_1_300px] min-w-0">How I like to work</h2>
       <div class="prose-editorial flex-[2_1_480px] min-w-0">
         <p>
-          I started in support at <strong>Gluu</strong>, fixing SAML, OAuth 2.0 and directory problems for companies whose staff couldn’t sign in. That’s where I learned how systems really fail.
+          I started in support at <strong>Gluu</strong>, fixing SAML, OAuth 2.0 and directory problems for companies whose staff couldn’t sign in.
         </p>
         <p>
           From there I moved into servers, pipelines and cloud. These days I try to stick to four things:
@@ -181,8 +184,8 @@ const skillCategories = [
           </p>
         </div>
         <div class="actions">
-          <a href="mailto:shakilops.dev@gmail.com" class="pill pill-solid">Send an email</a>
-          <a href="https://linkedin.com/in/imshakil" target="_blank" rel="noopener noreferrer" class="pill">Connect on LinkedIn</a>
+          <a href="mailto:shakilops.dev@gmail.com" class="pill pill-solid pill-icon"><ContactIcon name="email" />Send an email</a>
+          <SocialPill network="linkedin">Connect on LinkedIn</SocialPill>
         </div>
       </div>
     </section>

@@ -1,4 +1,6 @@
 ---
+import SocialPill from '@/components/SocialPill.astro';
+
 interface Props {
   title: string;
 }
@@ -9,13 +11,13 @@ const { title } = Astro.props;
 <section class="bg-mint rounded-[28px] p-[clamp(20px,2vw,28px)]">
   <h2 class="text-[clamp(24px,2.1vw,28px)] max-md:text-[21px] leading-[1.05] font-extrabold tracking-[-0.03em]">{title}</h2>
   <p class="mt-3 mb-5 max-w-[36em] text-[16px] max-md:text-[15px] leading-[1.42]">
-    Subscribe via RSS for new articles, or follow along on Medium, dev.to, AWS Builder, and LinkedIn.
+    New articles go out by RSS. I also post on these sites.
   </p>
   <div class="actions">
     <a href="/rss.xml" class="pill pill-solid">Get the RSS feed</a>
-    <a href="https://medium.com/@imshakil" target="_blank" rel="noopener noreferrer" class="pill">Medium</a>
-    <a href="https://dev.to/imshakil" target="_blank" rel="noopener noreferrer" class="pill">dev.to</a>
-    <a href="https://builder.aws.com/community/@imshakil" target="_blank" rel="noopener noreferrer" class="pill">AWS Builder</a>
-    <a href="https://linkedin.com/in/imshakil" target="_blank" rel="noopener noreferrer" class="pill">LinkedIn</a>
+    <SocialPill network="medium" />
+    <SocialPill network="devto" />
+    <SocialPill network="aws" />
+    <SocialPill network="linkedin" />
   </div>
 </section>

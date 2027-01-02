@@ -1,7 +1,10 @@
 ---
+import ContactIcon from '@/components/ContactIcon.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import PageViews from '@/components/PageViews.astro';
+import SocialPill from '@/components/SocialPill.astro';
+import UpworkLink from '@/components/UpworkLink.astro';
 
 const title = 'SSO Integration for SaaS: SAML, OIDC & Keycloak';
 const description =
@@ -17,8 +20,8 @@ const included = [
     text: 'Where it makes sense, Keycloak sits in between. Your app talks to one system, and each new customer is a setting instead of a new project.',
   },
   {
-    title: 'The security checks that matter',
-    text: 'Signatures, audience, timestamps and replay protection are all tested, because a login that works isn’t always a login that’s safe.',
+    title: 'The security checks',
+    text: 'A login can work and still be unsafe, so I test signatures, audience, timestamps and replay protection too.',
   },
 ];
 
@@ -53,6 +56,7 @@ const steps = [
       <div class="mt-6 actions">
         <a href="https://cal.com/mhops.dev/15min" class="pill pill-solid">Book 15 minutes, free</a>
         <a href="/#help" class="pill hover:text-leaf-dark">Send a message</a>
+        <SocialPill network="upwork" class="hover:text-leaf-dark" />
       </div>
       <p class="meta mt-5"><PageViews /></p>
     </PageHeader>
@@ -95,11 +99,11 @@ const steps = [
         </p>
         <h3>Do we need Keycloak?</h3>
         <p>
-          Not always. It earns its place when you expect several customers with different login systems, because your app then only has to understand one.
+          Not if you have one customer to connect. With several customers on different login systems it helps, because your app only has to understand one.
         </p>
         <h3>Why you?</h3>
         <p>
-          I spent over four years in support at Gluu, an identity platform, working through SAML, OpenID Connect and LDAP problems with companies and open-source users. Now I work in DevOps, so I also know how to run it. There’s more <a href="/about/">about me here</a>.
+          I spent over four years in support at Gluu, an identity platform, working through SAML, OpenID Connect and LDAP problems with companies and open-source users. Now I work in DevOps, so I also know how to run it. I’m <UpworkLink />, and there’s more <a href="/about/">about me here</a>.
         </p>
         <h3>What about AI agents?</h3>
         <p>
@@ -116,7 +120,7 @@ const steps = [
         </div>
         <div class="actions">
           <a href="https://cal.com/mhops.dev/15min" class="pill pill-solid">Book 15 minutes, free</a>
-          <a href="mailto:shakilops.dev@gmail.com?subject=SSO%20integration" class="pill">Send an email</a>
+          <a href="mailto:shakilops.dev@gmail.com?subject=SSO%20integration" class="pill pill-icon"><ContactIcon name="email" />Send an email</a>
         </div>
       </div>
     </section>

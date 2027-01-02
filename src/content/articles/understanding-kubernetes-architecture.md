@@ -3,6 +3,7 @@ title: "Understanding Kubernetes Architecture and Control Plane Internals"
 seoTitle: "Kubernetes Architecture: The Control Plane Explained"
 description: "What each part of the Kubernetes control plane does: kube-apiserver, etcd, the scheduler and kubelet, and what happens when you run kubectl create."
 pubDate: 2026-03-01
+updatedDate: 2027-01-02
 author: "Mobarak Hosen"
 category: "Kubernetes & Containers"
 tags: ["Kubernetes", "Architecture", "Control Plane", "etcd", "DevOps"]
@@ -10,16 +11,14 @@ featured: true
 accessLevel: "public"
 bookSlug: "practical-kubernetes-engineer"
 chapterNumber: 1
-readingTime: "8 min read"
+readingTime: "4 min read"
 ---
 
-When engineers first encounter Kubernetes, it is often viewed as a black box of YAML files and magical reconciliation. However, under the hood, Kubernetes is an elegant distributed system built on declarative state management and decoupled control loops.
+You hand Kubernetes some YAML, and a little later your app is running. This chapter is about what happens in between: which parts do the work, what each one is responsible for, and where to look when something gets stuck.
 
-In this chapter, we will dissect the control plane and worker node components to build a robust mental model of how the system functions during everyday operations and failure scenarios.
+## 1. The Control Loop
 
-## 1. The Declarative Model and the Reconciliation Loop
-
-At the core of Kubernetes is a single fundamental idea: **the control loop**.
+You tell Kubernetes what you want, and it keeps working until the cluster matches. It does that with a **control loop**.
 
 <figure class="bg-mist rounded-[28px] p-5 my-7">
   <svg viewBox="0 0 380 240" role="img" aria-label="The control loop: observe the current state, compare it with the desired state, take corrective action, then observe again" class="w-full max-w-[460px] mx-auto text-[15px] font-semibold">
@@ -40,76 +39,69 @@ At the core of Kubernetes is a single fundamental idea: **the control loop**.
   <figcaption class="mt-2 text-center text-[15px] text-ink-soft">The loop never stops: every action leads back to another look.</figcaption>
 </figure>
 
-A controller continuously asks:
-1. What is the desired state described in `etcd`?
-2. What is the actual state of the cluster right now?
-3. What changes are necessary to make reality match the declared desire?
+A controller keeps asking three questions:
+1. What did the user ask for?
+2. What is running right now?
+3. What has to change to make them match?
 
-This loop runs thousands of times across various subsystem controllers (Node Controller, ReplicaSet Controller, EndpointSlice Controller).
+Kubernetes runs many of these loops at once. The Node, ReplicaSet and EndpointSlice controllers each have their own.
 
----
+## 2. The Control Plane
 
-## 2. Control Plane Anatomy
+The control plane makes the decisions for the whole cluster, such as where a pod should run.
 
-The control plane makes global decisions about the cluster (e.g., scheduling workloads) and detects and responds to cluster events.
+### 2.1 kube-apiserver
 
-### 2.1 kube-apiserver: The Central Nervous System
+Everything goes through `kube-apiserver`. It is the only component that talks to `etcd`. The scheduler, the controllers and the kubelet on every node all read and write through its API.
 
-The `kube-apiserver` is the only component in the entire cluster that communicates directly with `etcd`. All other components—the scheduler, controller manager, and worker node kubelets—must interact through the API server via structured REST calls.
+Each request passes three checks:
 
-When an API request arrives, it undergoes three sequential phases:
+1. **Authentication:** Who is calling? This can be a client certificate, a bearer token or an OIDC login.
+2. **Authorization:** Are they allowed to do this? Usually RBAC decides.
+3. **Admission control:** Should the request be changed or refused? This is where sidecars are injected and where quotas and Pod Security Standards are enforced.
 
-1. **Authentication**: Identifies the caller (via x509 client certificates, bearer tokens, or OIDC identity providers).
-2. **Authorization**: Checks whether the authenticated caller has permission (RBAC `ClusterRole` / `RoleBindings`).
-3. **Admission Control**: Mutates or validates the payload before persistence (e.g., injecting sidecars, enforcing resource quotas, or validating Pod Security Standards).
+### 2.2 etcd
 
-### 2.2 etcd: Distributed Consensus
+`etcd` is a key-value store that holds the state of the whole cluster. It runs on several nodes, which use the Raft algorithm to agree on every write.
 
-`etcd` is a strongly consistent, distributed key-value store implementing the Raft consensus algorithm. It holds the complete cluster state.
+> A write needs more than half of the `etcd` nodes, so run 3 or 5 of them. A fourth node doesn't let you lose any more nodes than three do. Slow disks under `etcd` slow down the whole cluster.
 
-> **Operational Insight**: Because `etcd` requires a quorum (more than half the nodes) for write operations, always deploy odd numbers of control plane nodes (3 or 5). Write latency in `etcd` directly impacts the responsiveness of the entire cluster.
+### 2.3 kube-scheduler
 
-### 2.3 kube-scheduler: Workload Placement
+The scheduler looks for pods that have no node yet (`spec.nodeName` is empty). It picks one in two steps:
 
-The scheduler watches for newly created Pods that have no assigned node (`spec.nodeName` is empty). For every unassigned Pod, the scheduler evaluates two phases:
+- **Filtering** removes nodes that can't run the pod, for example because they lack memory or have a taint the pod doesn't tolerate.
+- **Scoring** ranks the nodes that are left, for example to spread pods across zones.
 
-- **Filtering (Predicates)**: Discards nodes that cannot satisfy Pod constraints (e.g., insufficient CPU/RAM, taints/tolerations, node selector mismatch).
-- **Scoring (Priorities)**: Ranks surviving candidate nodes based on configured scoring plugins (e.g., spreading pods across availability zones).
+## 3. The Worker Nodes
 
----
+Your containers run on the worker nodes.
 
-## 3. Worker Node Architecture
+### 3.1 kubelet
 
-Worker nodes host the actual containers that comprise your application workloads.
+The `kubelet` runs on every node. It gets the list of pods for its node from the API server and keeps their containers running.
 
-### 3.1 kubelet: The Node Supervisor
+It doesn't start containers itself. It asks a container runtime such as `containerd` or `CRI-O`, through the Container Runtime Interface (CRI).
 
-The `kubelet` is an agent that runs on each node in the cluster. It receives Pod specifications (`PodSpecs`) through the API server and ensures that the containers described in those PodSpecs are running and healthy.
+### 3.2 kube-proxy
 
-The kubelet does not run containers directly; instead, it delegates container execution to the Container Runtime Interface (CRI) such as `containerd` or `CRI-O`.
+`kube-proxy` makes Services work. It writes rules into the node's kernel, often with `iptables`, that send Service traffic to the right pods. Some network plugins, such as Cilium, can replace it with eBPF.
 
-### 3.2 kube-proxy: Service Routing
+## 4. What Happens When You Create a Deployment
 
-`kube-proxy` maintains network rules on nodes. These rules allow network communication to Pods from inside or outside of the cluster by programming the Linux kernel's packet filtering subsystems (`iptables`, `IPVS`, or eBPF via modern CNIs like Cilium).
-
----
-
-## 4. Lifecycle of a `kubectl run` Command
-
-To see all these pieces work in concert, let's trace what happens when you run:
+Here is what each part does when you run:
 
 ```bash
 kubectl create deployment web --image=nginx:alpine --replicas=3
 ```
 
-1. **kubectl** issues an HTTP POST to `kube-apiserver`.
-2. **kube-apiserver** authenticates the user, validates RBAC, applies admission plugins, and writes the `Deployment` record to `etcd`.
-3. The **Deployment Controller** detects the new deployment and creates a `ReplicaSet`.
-4. The **ReplicaSet Controller** notices the desired replica count (3) and creates 3 unbound Pod objects.
-5. The **kube-scheduler** notices the 3 unscheduled Pods, runs filtering and scoring algorithms, and assigns each Pod to an appropriate node by patching `spec.nodeName`.
-6. The **kubelet** on each targeted node detects assigned Pods via its watch connection to `kube-apiserver`.
-7. The **kubelet** calls the container runtime (CRI) to pull the image and create the containers, and invokes the CNI plugin to configure networking and allocate an IP.
-8. The **kubelet** reports the Pod status back to `kube-apiserver`.
+1. `kubectl` sends the request to `kube-apiserver`.
+2. `kube-apiserver` runs its three checks and saves the Deployment in `etcd`.
+3. The Deployment controller sees it and creates a ReplicaSet.
+4. The ReplicaSet controller sees that 3 pods are wanted and creates them, with no node yet.
+5. `kube-scheduler` picks a node for each pod.
+6. The `kubelet` on each of those nodes sees that it has a new pod.
+7. It has the container runtime pull the image and start the container, and a network plugin gives the pod an IP address.
+8. It reports the pod's status back to `kube-apiserver`.
 
-Understanding this pipeline is what separates engineers who blindly copy YAML from engineers who can reliably diagnose production outages.
-
+These steps also tell you where to look when a pod is stuck. If it's `Pending` and has no node, the problem is at step 5, so read the scheduler's events with `kubectl describe pod`. If it's in `ImagePullBackOff`, you got as far as step 7.

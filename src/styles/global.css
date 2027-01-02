@@ -119,6 +119,13 @@
     text-align: center;
   }
 
+  .pill-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
   /* Button rows fill the width on phones */
   .actions {
     display: flex;

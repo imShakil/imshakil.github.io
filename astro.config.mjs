@@ -27,6 +27,8 @@ export default defineConfig({
     '/projects/logpulse---centralized-log-monitoring-tool': '/projects/',
     '/projects/agama-hello---oauth-20-authentication-module': '/projects/',
     '/projects/dekhoprime': '/projects/',
+    // The CV's old file name
+    '/resume/Mobarak_Hosen_Resume.pdf': '/resume/Resume_of_Mobarak_Hosen.pdf',
   },
   integrations: [sitemap({ serialize: (item) => (lastmod[item.url] ? { ...item, lastmod: lastmod[item.url] } : item) })],
   vite: {

@@ -6,9 +6,9 @@ description: "Cloud servers on AWS and Google Cloud in under 3 minutes, started 
 category: "Cloud Infrastructure"
 technologies: ["Terraform", "AWS", "GCP", "GitHub Actions", "Azure DevOps", "Cloudflare DNS", "Linux", "IaC"]
 banner: "/projects/cloudsinclick-banner.svg"
-problem: "Provisioning isolated development and build environments across multiple cloud providers was manual, took hours per request, and frequently caused budget overruns from forgotten idle VMs."
-approach: "Codified cloud infrastructure using modular Terraform, automated Azure DevOps self-hosted agent registration, and integrated scheduled lifecycle policies."
-outcomes: "Reduced environment provisioning time from 2 hours to under 3 minutes while cutting idle compute expenditure through automated teardowns."
+problem: "Setting up a server by hand took about 2 hours, and servers nobody remembered to delete kept adding to the bill."
+approach: "Describe the servers in Terraform, start them from a GitHub Actions form, and give each one an end time."
+outcomes: "A new server is ready in under 3 minutes instead of 2 hours, and it is removed when its time is up."
 featured: true
 order: 2
 year: "2025"
@@ -17,28 +17,23 @@ status: "active"
 
 ## Overview
 
-Clouds In Click provides a declarative, one-click infrastructure provisioning pipeline for multi-cloud compute environments. It coordinates cloud instance creation across AWS EC2 and Google Cloud Engine while automatically configuring self-hosted CI/CD runners and DNS mappings.
+Clouds In Click creates a server on AWS or Google Cloud from a GitHub Actions form. The server registers itself as an Azure DevOps runner and gets its own DNS name.
 
-## Problem Statement
+## The Problem
 
-Engineering teams frequently require ephemeral or dedicated virtual machines with specific toolchains pre-installed. Manual creation of these instances suffers from:
-- Slow turnaround times (often hours of manual provisioning).
-- Inconsistent tooling and configuration drift between environments.
-- Forgotten instances left running in cloud consoles, driving unnecessary infrastructure expenditure.
+Teams often need a server for a few hours or days, with the right tools already installed. Doing that by hand caused three problems:
+- Each request took hours.
+- No two servers were set up quite the same.
+- Forgotten servers kept running, and kept costing money.
 
-## Architecture
+## How It Works
 
-![Architecture Workflow](/projects/cloudsinclick/vm-provisioning-workflow.png)
+![A GitHub Actions workflow runs Terraform to create a server, its DNS record and its Azure DevOps runner](/projects/cloudsinclick/vm-provisioning-workflow.png)
 
-The workflow consists of:
-- **One-Click Trigger**: A GitHub Actions workflow takes the cloud provider, size, region and duration, then runs Terraform to create the EC2 or Compute Engine VM.
-- **Modular Terraform State**: Remote state stored in S3 with DynamoDB locking, isolating environments safely.
-- **Automated Runner Bootstrap**: User-data scripts automatically register the compute node as an active Azure DevOps runner upon boot.
-- **DNS Automation**: Automated Cloudflare provider binding creates an immediate, predictable DNS A-record pointing to the instance IP.
-- **Resource Lifecycle Controls**: Automated tags and scheduled termination policies enforce lifecycle boundaries.
+1. **Fill in the form.** Pick the cloud, size, region and how long you need the server, from 1 to 72 hours.
+2. **Terraform creates it.** The state is kept in S3, with DynamoDB locking so two runs can't clash.
+3. **The server sets itself up.** A startup script installs the tools and registers it as an Azure DevOps runner.
+4. **Cloudflare gets a DNS record.** You connect by name instead of looking up an IP address.
+5. **It is removed on time.** When the hours you picked are up, the server is deleted.
 
-## Key Outcomes
-
-- Provisioning cycle dropped to single-digit minutes with zero manual intervention required after trigger.
-- Predictable multi-cloud environments for repeatable test executions.
-
+Each run also opens a pull request, so the team can see which servers are active.

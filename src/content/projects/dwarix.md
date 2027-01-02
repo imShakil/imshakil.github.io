@@ -20,7 +20,7 @@ status: "active"
 
 Dwarix is an identity and access gateway for AI agents. It sits between agents and the MCP servers that provide their tools, so every request passes through one gate.
 
-## Problem Statement
+## The Problem
 
 Giving an agent a tool usually means giving it a key. That creates:
 - API keys sitting in agent code and configuration.

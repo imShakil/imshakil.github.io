@@ -25,8 +25,8 @@ const hasVisual = Boolean(Diagram || project.data.image);
 
 const summary = [
   { title: 'Problem', text: project.data.problem },
-  { title: 'Technical Approach', text: project.data.approach },
-  { title: 'Engineering Outcomes', text: project.data.outcomes },
+  { title: 'Approach', text: project.data.approach },
+  { title: 'Result', text: project.data.outcomes },
 ].filter((item) => item.text);
 ---
 
@@ -98,7 +98,7 @@ const summary = [
           <Content />
         </div>
         <aside class="flex-[1_1_240px] min-w-0">
-          <h2 class="text-[20px] max-md:text-[18px] leading-[1.2] font-bold tracking-[-0.02em]">Technologies &amp; Tools</h2>
+          <h2 class="text-[20px] max-md:text-[18px] leading-[1.2] font-bold tracking-[-0.02em]">Built with</h2>
           <ul class="meta mt-3 flex flex-col gap-1.5">
             {project.data.technologies.map((tech) => <li>{tech}</li>)}
           </ul>

@@ -5,6 +5,7 @@ import CommitLog from '@/components/CommitLog.astro';
 import FeaturedProjects from '@/components/FeaturedProjects.astro';
 import PortraitWindow from '@/components/PortraitWindow.astro';
 import Skills from '@/components/Skills.astro';
+import SocialPill from '@/components/SocialPill.astro';
 
 const nameLetters = [...'Mobarak.'];
 
@@ -80,8 +81,8 @@ const legend = [
         </div>
         <div class="actions">
           <a href="/resume/Resume_of_Mobarak_Hosen.pdf" download class="pill pill-solid max-sm:w-full">Download my CV</a>
-          <a href="https://github.com/imshakil" class="pill">GitHub</a>
-          <a href="https://linkedin.com/in/imshakil" class="pill">LinkedIn</a>
+          <SocialPill network="github" />
+          <SocialPill network="linkedin" />
         </div>
       </div>
     </section>

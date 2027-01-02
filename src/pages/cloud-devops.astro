@@ -1,31 +1,34 @@
 ---
+import ContactIcon from '@/components/ContactIcon.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import PageViews from '@/components/PageViews.astro';
+import SocialPill from '@/components/SocialPill.astro';
+import UpworkLink from '@/components/UpworkLink.astro';
 
 const title = 'Cloud & DevOps Consulting: CI/CD, Terraform & Kubernetes';
 const description =
-  'Releases feel fragile or your cloud bill keeps climbing? I automate deployments, codify AWS, Azure or GCP infrastructure with Terraform, and stabilize production. Usually 1 to 4 weeks.';
+  'Releases feel fragile or your cloud bill keeps climbing? I automate deployments and put AWS, Azure or Google Cloud servers into Terraform. Usually 1 to 4 weeks.';
 
 const included = [
   {
     title: 'Automated releases you can trust',
-    text: 'I turn manual SSH or click-heavy deploys into repeatable GitHub Actions, GitLab CI or ArgoCD pipelines with zero-downtime rollouts and clean rollbacks.',
+    text: 'Instead of someone logging in to a server, GitHub Actions, GitLab CI or ArgoCD does the release the same way every time. If it goes wrong, you can go back.',
   },
   {
-    title: 'Infrastructure in code, not console memory',
-    text: 'I audit what is running on AWS, Azure or Google Cloud, shut down idle resources, and put the rest into modular Terraform so environments match.',
+    title: 'Your servers written down as code',
+    text: 'I go through what’s running on AWS, Azure or Google Cloud, shut down what nobody uses, and put the rest into Terraform.',
   },
   {
-    title: 'Monitoring before customers notice',
-    text: 'Reverse proxies, TLS, container health checks, and Prometheus or Grafana alerts so you know when a node or certificate needs attention first.',
+    title: 'Alerts before customers notice',
+    text: 'Prometheus and Grafana tell you when a server is struggling or a certificate is about to expire.',
   },
 ];
 
 const steps = [
   { title: 'We talk for 15 minutes', text: 'Free. You walk me through how code reaches production today and where it hurts.' },
-  { title: 'I audit the release path and cloud account', text: 'I map what is running, flag quick cost wins, and lay out the smallest plan that fixes the bottleneck.' },
-  { title: 'I build it with your team', text: 'Pipelines, Terraform modules, and monitoring land directly in your repositories with docs your engineers own.' },
+  { title: 'I look at your releases and cloud account', text: 'You get a list of what’s running, what you can switch off now, and what I’d fix first.' },
+  { title: 'I build it with your team', text: 'The pipelines and Terraform go into your own repositories, with notes so your team can run them without me.' },
 ];
 ---
 
@@ -48,11 +51,12 @@ const steps = [
     <PageHeader
       label="Work with me"
       title="Make releases boring and cloud bills predictable"
-      description="Manual deploys slow your team down and hand-clicked cloud servers cost too much. I automate pipelines and put your infrastructure into Terraform, usually in 1 to 4 weeks."
+      description="Deploying by hand is slow, and forgotten servers cost money. I automate your releases and put your servers into Terraform, usually in 1 to 4 weeks."
     >
       <div class="mt-6 actions">
         <a href="https://cal.com/mhops.dev/15min" class="pill pill-solid">Book 15 minutes, free</a>
         <a href="/#help" class="pill hover:text-leaf-dark">Send a message</a>
+        <SocialPill network="upwork" class="hover:text-leaf-dark" />
       </div>
       <p class="meta mt-5"><PageViews /></p>
     </PageHeader>
@@ -91,19 +95,19 @@ const steps = [
       <div class="prose-editorial flex-[2_1_480px] min-w-0">
         <h3>Do we need Kubernetes?</h3>
         <p>
-          Not always. Small teams often ship faster with Docker Compose and Traefik or managed containers. Kubernetes earns its keep when you run multiple services that need independent scaling and zero-downtime rollouts.
+          Often not. Docker Compose or a managed container service is enough for many small teams. Kubernetes starts to make sense when you run several services that have to scale separately.
         </p>
         <h3>Can you cut our cloud bill without breaking production?</h3>
         <p>
-          Yes. First I find idle compute, unattached disks, and oversized instances, then move active resources into Terraform step by step. For example, <a href="/projects/clouds-in-click/">Clouds In Click</a> cut multi-cloud VM provisioning from two hours to under three minutes with automatic teardown.
+          Usually. I start with servers nobody uses, disks attached to nothing, and machines that are bigger than they need to be. The rest moves into Terraform one piece at a time. <a href="/projects/clouds-in-click/">Clouds In Click</a> does this for temporary servers: each one gets an end time and is removed when it’s up.
         </p>
         <h3>What does a typical release setup look like?</h3>
         <p>
-          Everything runs from Git with predictable rollbacks. You can see that pattern in <a href="/projects/epicbook/">EpicBook</a>, a containerized stack behind Traefik with automated TLS and zero-downtime updates.
+          Merging to the main branch starts the release, and going back means releasing the previous version. For a small example of the container side, see <a href="/projects/epicbook/">EpicBook</a>, an app and its database in Docker Compose behind Traefik.
         </p>
         <h3>Why you?</h3>
         <p>
-          I run production deployments at Syftet and previously managed self-hosted GitLab, CI pipelines, and Linux servers at FusionPulse Tech. There’s more <a href="/about/">about me here</a>.
+          I run production deployments at Syftet and ran self-hosted GitLab, pipelines and Linux servers at FusionPulse Tech before that. I’m <UpworkLink />, and there’s more <a href="/about/">about me here</a>.
         </p>
       </div>
     </section>
@@ -116,7 +120,7 @@ const steps = [
         </div>
         <div class="actions">
           <a href="https://cal.com/mhops.dev/15min" class="pill pill-solid">Book 15 minutes, free</a>
-          <a href="mailto:shakilops.dev@gmail.com?subject=Cloud%20%26%20DevOps" class="pill">Send an email</a>
+          <a href="mailto:shakilops.dev@gmail.com?subject=Cloud%20%26%20DevOps" class="pill pill-icon"><ContactIcon name="email" />Send an email</a>
         </div>
       </div>
     </section>

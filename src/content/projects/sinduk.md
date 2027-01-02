@@ -20,9 +20,9 @@ status: "open-source"
 
 sinduk (সিন্দুক, the Bengali word for a treasure chest) keeps passwords, API tokens and SSH logins encrypted on your own computer. It began as **pacli**, a personal command line tool, and grew into a secrets manager that teams can share.
 
-## Problem Statement
+## The Problem
 
-Engineers handle API keys, database passwords and SSH keys every day. Common failure modes include:
+API keys, database passwords and SSH keys tend to end up in the wrong place:
 - Secrets in plain `.env` files, committed to Git by accident.
 - Secrets left behind in shell history.
 - Team passwords passed around in chat, because a full enterprise vault feels like too much.

@@ -1,0 +1,22 @@
+---
+import { social, type Network } from '@/data/social';
+
+interface Props {
+  network: Network;
+  class?: string;
+}
+
+const { network, class: className } = Astro.props;
+const { label, href, icon } = social[network];
+---
+
+<a href={href} target="_blank" rel="noopener noreferrer" class:list={['pill pill-icon', className]}>
+  <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" class="flex-none"><path d={icon} /></svg>
+  <slot>{label}</slot>
+  {network === 'upwork' && (
+    <span class="inline-flex items-center gap-1 -mr-2 pl-2 pr-2.5 py-0.5 rounded-full bg-mint text-ink text-[14px] leading-[1.3] whitespace-nowrap">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" class="flex-none"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z" /></svg>
+      Top Rated
+    </span>
+  )}
+</a>

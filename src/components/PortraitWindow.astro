@@ -56,7 +56,10 @@ const loop = 'M500 262L410 160C370 112 320 85 258 85A188 177 0 0 0 258 438C320 4
       const portrait = document.querySelector('.portrait-window');
       const now = new Date();
       const hour = (now.getUTCHours() + DHAKA_OFFSET) % 24;
-      if (!portrait || hour < SLEEP_START || hour >= SLEEP_END) return;
+      const isAsleep = SLEEP_START < SLEEP_END
+        ? hour >= SLEEP_START && hour < SLEEP_END
+        : hour >= SLEEP_START || hour < SLEEP_END;
+      if (!portrait || !isAsleep) return;
 
       const open = () => {
         portrait.classList.remove('is-asleep');
@@ -65,8 +68,9 @@ const loop = 'M500 262L410 160C370 112 320 85 258 85A188 177 0 0 0 258 438C320 4
       portrait.classList.add('is-asleep');
       portrait.querySelector('.knock').addEventListener('click', open);
 
-      const minutesLeft = (SLEEP_END - hour) * 60 - now.getUTCMinutes();
-      setTimeout(open, minutesLeft * 60000);
+      const hoursUntilWake = (SLEEP_END - hour + 24) % 24;
+      const minutesLeft = hoursUntilWake * 60 - now.getUTCMinutes();
+      setTimeout(open, Math.max(0, minutesLeft) * 60000);
     })();
   </script>
 )}

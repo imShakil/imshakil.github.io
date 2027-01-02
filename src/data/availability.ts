@@ -1,12 +1,14 @@
 // Dhaka is UTC+6 all year, with no daylight saving
 export const DHAKA_OFFSET = 6;
-/** Hours in Dhaka when I'm asleep: from 1 am up to 7 am */
-export const SLEEP_START = 1;
+/** Hours in Dhaka when I'm asleep: from 11 pm up to 7 am */
+export const SLEEP_START = 23;
 export const SLEEP_END = 7;
 
 export function isReachable(now: Date): boolean {
   const hour = (now.getUTCHours() + DHAKA_OFFSET) % 24;
-  return hour < SLEEP_START || hour >= SLEEP_END;
+  return SLEEP_START < SLEEP_END
+    ? hour < SLEEP_START || hour >= SLEEP_END
+    : hour >= SLEEP_END && hour < SLEEP_START;
 }
 
 /** My reachable hours on the visitor's clock, or undefined if they share Dhaka's time */
